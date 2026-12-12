@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { createSupabaseServerClient } from './supabase-client.js';
 import type {
   AddScanHistoryRequest,
   ChildAgeBand,
@@ -257,9 +258,7 @@ export class SupabaseDataRepository implements DataRepository {
   private readonly client: SupabaseClient;
 
   constructor(supabaseUrl: string, serviceRoleKey: string) {
-    this.client = createClient(supabaseUrl, serviceRoleKey, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
+    this.client = createSupabaseServerClient(supabaseUrl, serviceRoleKey);
   }
 
   async getProduct(barcode: string): Promise<StoredProductEntry | null> {

@@ -9,6 +9,8 @@ import {
   InMemoryDataRepository,
   OpenFoodFactsClient,
   SlidingWindowRateLimiter,
+  SupabaseAuthVerifier,
+  SupabaseDataRepository,
   buildSeedEntriesFromFixtures,
   createApiHandler,
 } from '../index.js';
@@ -281,5 +283,28 @@ describe('Phase 4 API integration tests (mocked Open Food Facts)', () => {
     const created = ReportCorrectionResponseSchema.parse(await goodRes.json());
     expect(created.status).toBe('pending');
     expect(repo.getCorrections()).toHaveLength(1);
+  });
+
+  it('constructs Supabase server clients cleanly when global WebSocket is absent (Node 20/21)', () => {
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'WebSocket');
+    try {
+      Object.defineProperty(globalThis, 'WebSocket', {
+        value: undefined,
+        configurable: true,
+        writable: true,
+      });
+      expect(
+        () => new SupabaseDataRepository('https://example.supabase.co', 'sb_secret_test'),
+      ).not.toThrow();
+      expect(
+        () => new SupabaseAuthVerifier('https://example.supabase.co', 'sb_secret_test'),
+      ).not.toThrow();
+    } finally {
+      if (descriptor) {
+        Object.defineProperty(globalThis, 'WebSocket', descriptor);
+      } else {
+        delete (globalThis as { WebSocket?: unknown }).WebSocket;
+      }
+    }
   });
 });

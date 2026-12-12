@@ -1,4 +1,5 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { createSupabaseServerClient } from './supabase-client.js';
 
 export interface AuthenticatedUser {
   id: string;
@@ -17,9 +18,7 @@ export class SupabaseAuthVerifier implements AuthVerifier {
   private readonly client: SupabaseClient;
 
   constructor(supabaseUrl: string, serviceRoleKey: string) {
-    this.client = createClient(supabaseUrl, serviceRoleKey, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
+    this.client = createSupabaseServerClient(supabaseUrl, serviceRoleKey);
   }
 
   async verifyToken(token: string): Promise<AuthenticatedUser | null> {
