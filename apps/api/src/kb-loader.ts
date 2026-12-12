@@ -1,5 +1,6 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   assertValidKnowledgeBase,
   buildKbIndex,
@@ -16,26 +17,45 @@ export interface LoadedKnowledgeBase {
 
 let cachedKb: LoadedKnowledgeBase | undefined;
 
+const THIS_DIR = dirname(fileURLToPath(import.meta.url));
+
+export function resolveDataDir(explicitDir?: string): string {
+  if (explicitDir) return explicitDir;
+  const candidates = [
+    resolve(process.cwd(), 'data'),
+    resolve(process.cwd(), '../../data'),
+    resolve(THIS_DIR, '../../../data'),
+    resolve(THIS_DIR, '../../data'),
+  ];
+  for (const dir of candidates) {
+    if (existsSync(resolve(dir, 'additives.json'))) {
+      return dir;
+    }
+  }
+  return candidates[0]!;
+}
+
 function readJsonFile(dataDir: string, filename: string): unknown {
   return JSON.parse(readFileSync(resolve(dataDir, filename), 'utf8'));
 }
 
-export function loadKnowledgeBase(dataDir = resolve(process.cwd(), 'data')): LoadedKnowledgeBase {
-  if (cachedKb && dataDir === resolve(process.cwd(), 'data')) {
+export function loadKnowledgeBase(dataDir?: string): LoadedKnowledgeBase {
+  const resolvedDir = resolveDataDir(dataDir);
+  if (cachedKb && !dataDir) {
     return cachedKb;
   }
 
   const kb = assertValidKnowledgeBase({
-    additives: readJsonFile(dataDir, 'additives.json'),
-    ingredients: readJsonFile(dataDir, 'ingredients.json'),
-    sugarAliases: readJsonFile(dataDir, 'sugar_aliases.json'),
-    fatAliases: readJsonFile(dataDir, 'fat_aliases.json'),
+    additives: readJsonFile(resolvedDir, 'additives.json'),
+    ingredients: readJsonFile(resolvedDir, 'ingredients.json'),
+    sugarAliases: readJsonFile(resolvedDir, 'sugar_aliases.json'),
+    fatAliases: readJsonFile(resolvedDir, 'fat_aliases.json'),
   });
   const kbIndex = buildKbIndex(kb);
-  const claimRules = ClaimsRulesKbSchema.parse(readJsonFile(dataDir, 'claims_rules.json'));
+  const claimRules = ClaimsRulesKbSchema.parse(readJsonFile(resolvedDir, 'claims_rules.json'));
 
   const loaded = { kb, kbIndex, claimRules };
-  if (dataDir === resolve(process.cwd(), 'data')) {
+  if (!dataDir) {
     cachedKb = loaded;
   }
   return loaded;

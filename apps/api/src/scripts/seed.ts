@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { NutritionPanel, ProductRecord, ScoringCategory } from '@truelabel/schemas';
-import { loadKnowledgeBase } from '../kb-loader.js';
+import { loadKnowledgeBase, resolveDataDir } from '../kb-loader.js';
 import { evaluateProduct } from '../pipeline.js';
 import { SupabaseDataRepository, type StoredProductEntry } from '../repository.js';
 
@@ -21,10 +21,11 @@ interface FixtureInput {
   };
 }
 
-export function buildSeedEntriesFromFixtures(rootDir = process.cwd()): StoredProductEntry[] {
-  const loadedKb = loadKnowledgeBase(resolve(rootDir, 'data'));
+export function buildSeedEntriesFromFixtures(rootDir?: string): StoredProductEntry[] {
+  const dataDir = rootDir ? resolve(rootDir, 'data') : resolveDataDir();
+  const loadedKb = loadKnowledgeBase(dataDir);
   const fixtures = JSON.parse(
-    readFileSync(resolve(rootDir, 'data/fixtures/indian-products.json'), 'utf8'),
+    readFileSync(resolve(dataDir, 'fixtures/indian-products.json'), 'utf8'),
   ) as FixtureInput[];
 
   return fixtures.map((f) => {
@@ -78,11 +79,15 @@ async function main(): Promise<void> {
     return;
   }
 
-  const url = process.env.VITE_SUPABASE_URL ?? process.env.SUPABASE_URL;
+  const rawUrl = process.env.VITE_SUPABASE_URL ?? process.env.SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) {
+  if (!rawUrl || !serviceKey) {
     throw new Error('Missing SUPABASE_URL / VITE_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY');
   }
+  const url = rawUrl
+    .trim()
+    .replace(/\/rest\/v1\/?$/i, '')
+    .replace(/\/+$/, '');
 
   const repo = new SupabaseDataRepository(url, serviceKey);
   for (const entry of entries) {
