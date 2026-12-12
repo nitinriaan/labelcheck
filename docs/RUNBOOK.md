@@ -30,6 +30,7 @@ Run migrations in strict numeric order against your Supabase project (`supabase/
 1. `0001_initial_schema.sql` (`products`, `profiles`, `scan_history`, `corrections`, RLS policies)
 2. `0002_ocr_cache.sql` (`ocr_cache`, `ocr_usage_logs`)
 3. `0003_scan_history_snapshot.sql` (`product_name`, `brand` snapshot columns)
+4. `0004_table_grants.sql` (`service_role`, `authenticated`, and `anon` schema/table grants)
 
 Seed starter Indian fixtures cleanly:
 
