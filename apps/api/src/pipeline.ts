@@ -21,8 +21,8 @@ export function buildAttribution(source: ProductRecord['source']): Attribution {
   }
   if (source === 'verified') {
     return {
-      source: 'TrueLabel Verified Fixture',
-      credit: 'Verified product nutrition and ingredients curated for TrueLabel.',
+      source: 'LabelCheck Verified Fixture',
+      credit: 'Verified product nutrition and ingredients curated for LabelCheck.',
     };
   }
   return {

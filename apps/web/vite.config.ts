@@ -46,8 +46,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/icon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'TrueLabel — Food Health Scanner',
-        short_name: 'TrueLabel',
+        name: 'LabelCheck — Food Health Scanner',
+        short_name: 'LabelCheck',
         description:
           'Transparent, deterministic packaged food health scanner for India with offline caching.',
         theme_color: '#0f766e',
@@ -101,7 +101,7 @@ export default defineConfig({
               request.method === 'GET' && url.pathname.startsWith('/assets/'),
             handler: 'CacheFirst',
             options: {
-              cacheName: 'truelabel-lazy-assets-v1',
+              cacheName: 'labelcheck-lazy-assets-v1',
               expiration: {
                 maxEntries: 60,
                 maxAgeSeconds: 60 * 60 * 24 * 30,
@@ -116,7 +116,7 @@ export default defineConfig({
               request.method === 'GET' && url.pathname.startsWith('/api/v1/product/'),
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'truelabel-scanned-products-v1',
+              cacheName: 'labelcheck-scanned-products-v1',
               networkTimeoutSeconds: 4,
               expiration: {
                 maxEntries: 200,

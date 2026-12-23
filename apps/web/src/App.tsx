@@ -77,7 +77,7 @@ export function App() {
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-teal-700 text-white">
                 <ScanBarcode className="h-4 w-4" aria-hidden="true" />
               </span>
-              <span className="text-lg tracking-tight">TrueLabel</span>
+              <span className="text-lg tracking-tight">LabelCheck</span>
             </NavLink>
 
             <div className="flex items-center gap-1">

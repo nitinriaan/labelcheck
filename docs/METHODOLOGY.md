@@ -1,8 +1,8 @@
-# TrueLabel Scoring Methodology (`2017-v1.0.0`)
+# LabelCheck Scoring Methodology (`2017-v1.0.0`)
 
-TrueLabel computes all scores deterministically on-device in [`packages/scoring`](../packages/scoring/src/index.ts). **No AI or machine-learning model ever decides a score.** Given identical inputs, the engine always produces identical outputs.
+LabelCheck computes all scores deterministically on-device in [`packages/scoring`](../packages/scoring/src/index.ts). **No AI or machine-learning model ever decides a score.** Given identical inputs, the engine always produces identical outputs.
 
-> **Disclaimer:** TrueLabel scores and nutritional summaries are for informational purposes only and do not constitute medical or dietary advice.
+> **Disclaimer:** LabelCheck scores and nutritional summaries are for informational purposes only and do not constitute medical or dietary advice.
 
 ---
 
@@ -25,7 +25,7 @@ TrueLabel computes all scores deterministically on-device in [`packages/scoring`
 3. Unit conversions:
    - `energyKj = energyKcal × 4.184` (and inverse `energyKcal = energyKj / 4.184`)
    - `sodiumMg = saltG × 400` (and inverse `saltG = sodiumMg / 400`, per EU/Nutri-Score `salt = sodium × 2.5`)
-4. **Missing data:** Required core fields are `energy` (`energyKj` or `energyKcal`), `fatG`, `saturatedFatG`, `sugarsG`, `sodiumMg`/`saltG`, and `proteinG`. If any required field is absent, TrueLabel does **not** guess values: it sets `status: 'incomplete'`, lists every missing key in `missingFields`, and marks `dataQuality: 'partial'` (unless explicitly overridden). Because dietary fiber is optional on standard Indian nutrition panels unless a fiber claim is made, an omitted `fiberG` contributes `0` conservative positive points without failing `status`.
+4. **Missing data:** Required core fields are `energy` (`energyKj` or `energyKcal`), `fatG`, `saturatedFatG`, `sugarsG`, `sodiumMg`/`saltG`, and `proteinG`. If any required field is absent, LabelCheck does **not** guess values: it sets `status: 'incomplete'`, lists every missing key in `missingFields`, and marks `dataQuality: 'partial'` (unless explicitly overridden). Because dietary fiber is optional on standard Indian nutrition panels unless a fiber claim is made, an omitted `fiberG` contributes `0` conservative positive points without failing `status`.
 
 ---
 
@@ -148,8 +148,8 @@ Thresholds follow the UK DoH/FSA Front-of-Pack Guidance:
 
 ## 6. NOVA Classification (1 to 4)
 
-- If `novaGroup` from Open Food Facts is present, TrueLabel preserves it (`source: 'openfoodfacts'`) while still scanning `ingredientsText` to surface specific ultra-processing triggers.
-- Otherwise, TrueLabel estimates NOVA (`source: 'estimated'`) transparently:
+- If `novaGroup` from Open Food Facts is present, LabelCheck preserves it (`source: 'openfoodfacts'`) while still scanning `ingredientsText` to surface specific ultra-processing triggers.
+- Otherwise, LabelCheck estimates NOVA (`source: 'estimated'`) transparently:
   - **NOVA 4:** Presence of industrial/cosmetic markers (flavours/vanillin, emulsifiers like INS 322/471/433, synthetic/caramel colours, artificial sweeteners, maltodextrin, modified starches `14xx`, hydrolysed proteins, invert sugar/HFCS/glucose syrup/dextrose, hydrogenated/interesterified fats/vanaspati, flavour enhancers like MSG/621/627/631, gums/thickeners like carrageenan/xanthan/guar, or industrial preservatives/antioxidants like TBHQ/BHA/BHT/benzoates/sorbates/nitrites).
   - **NOVA 3:** Multi-ingredient or culinary-preserved foods (salt, sugar, jaggery, oil, butter, ghee, vinegar, citric acid) without NOVA 4 markers.
   - **NOVA 2:** Single extracted culinary ingredients (e.g., pure cooking oil, ghee, butter, sugar, jaggery, honey, salt).
@@ -159,6 +159,6 @@ Thresholds follow the UK DoH/FSA Front-of-Pack Guidance:
 
 ## 7. Known Limitations
 
-1. **2017 vs. 2023/2024 Nutri-Score Update:** TrueLabel v1 implements the widely benchmarked 2017 Santé publique France specification. Migration to the updated 2023/2024 Nutri-Score rules is tracked in [OPEN_QUESTIONS.md](./OPEN_QUESTIONS.md).
+1. **2017 vs. 2023/2024 Nutri-Score Update:** LabelCheck v1 implements the widely benchmarked 2017 Santé publique France specification. Migration to the updated 2023/2024 Nutri-Score rules is tracked in [OPEN_QUESTIONS.md](./OPEN_QUESTIONS.md).
 2. **Missing Fiber / FVL%:** Because Indian labels do not mandate fiber or fruit/veg % declarations, missing `fiberG` or `fruitVegNutPct` defaults to `0` positive points (conservative; never inflates scores).
 3. **Traditional Indian Foods:** Scoring models calibrated on Western packaged foods may not fully capture traditional minimally processed Indian preparations; category refinements are planned post-MVP.

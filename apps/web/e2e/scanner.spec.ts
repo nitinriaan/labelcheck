@@ -63,7 +63,7 @@ test.describe('Phase 5 PWA & barcode scanner E2E', () => {
     const manifestRes = await request.get('/manifest.webmanifest');
     expect(manifestRes.status()).toBe(200);
     const manifest = (await manifestRes.json()) as { short_name: string; display: string };
-    expect(manifest.short_name).toBe('TrueLabel');
+    expect(manifest.short_name).toBe('LabelCheck');
     expect(manifest.display).toBe('standalone');
 
     const healthRes = await request.get('/api/v1/health');
@@ -269,7 +269,7 @@ test.describe('Phase 5 PWA & barcode scanner E2E', () => {
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('button', { name: /Export my data \(JSON\)/i }).click();
     const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('truelabel-data-export.json');
+    expect(download.suggestedFilename()).toBe('labelcheck-data-export.json');
 
     await page.getByRole('button', { name: /Delete all local data/i }).click();
     await page.getByRole('button', { name: /Confirm permanent deletion/i }).click();

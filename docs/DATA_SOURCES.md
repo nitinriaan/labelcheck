@@ -1,6 +1,6 @@
 # Data Sources & Attribution
 
-TrueLabel never invents nutrition facts, thresholds, or health claims. Every number, rule, and ingredient annotation must trace to an authoritative source.
+LabelCheck never invents nutrition facts, thresholds, or health claims. Every number, rule, and ingredient annotation must trace to an authoritative source.
 
 ---
 

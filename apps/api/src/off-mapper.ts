@@ -222,7 +222,7 @@ function extractClaimsFromTags(labelsTags?: string[]): string[] {
 }
 
 /**
- * Maps an Open Food Facts API v2 `product` payload into TrueLabel's ProductRecord,
+ * Maps an Open Food Facts API v2 `product` payload into LabelCheck's ProductRecord,
  * accurately converting OFF sodium (g/100g -> mg/100g) and labeling data quality.
  */
 export function mapOffProductToRecord(barcode: string, product: OffProductPayload): ProductRecord {

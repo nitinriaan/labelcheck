@@ -1,5 +1,5 @@
 {
-  "appName": "TrueLabel",
+  "appName": "LabelCheck",
   "tagline": "Honest, evidence-based food label scanner",
   "common": {
     "offlineBanner": "Offline",
@@ -78,7 +78,7 @@
     }
   },
   "install": {
-    "title": "Install TrueLabel for faster aisle scans",
+    "title": "Install LabelCheck for faster aisle scans",
     "androidBody": "Add to your home screen for offline cached lookups and full-screen scanning.",
     "iosBody": "In Safari, tap Share and choose “Add to Home Screen” for offline scans.",
     "installButton": "Install",
@@ -231,7 +231,7 @@
     "ingredientsLabel": "Ingredients list (exact pack text)",
     "claimsLabel": "Pack claims (comma-separated)",
     "allergensLabel": "Allergens (comma-separated)",
-    "saveCommunityLabel": "Save confirmed product to TrueLabel community database (requires valid barcode)",
+    "saveCommunityLabel": "Save confirmed product to LabelCheck community database (requires valid barcode)",
     "deterministicNote": "Scores are calculated deterministically only after you confirm above.",
     "confirmButton": "Confirm & Calculate Score",
     "retakeButton": "Retake / upload another photo"
@@ -275,7 +275,7 @@
     "title": "Health profile & account",
     "subtitle": "Customize personalized “For you” warnings. Base nutrition scores and star ratings never change.",
     "guestTitle": "Guest mode active (saved locally on this device only)",
-    "guestSubtitle": "Use TrueLabel without an account, or optionally sign in to sync scan history and profile across devices.",
+    "guestSubtitle": "Use LabelCheck without an account, or optionally sign in to sync scan history and profile across devices.",
     "signedInAs": "Signed in ({{provider}})",
     "signOut": "Sign out",
     "localOnlyTitle": "Keep health conditions strictly local-only",
@@ -296,7 +296,7 @@
     "allergiesHint": "Prominent alerts trigger when ingredients or “may contain” statements match.",
     "customAllergyPlaceholder": "Add custom allergen (e.g. chickpea, coconut)",
     "dataRightsHeading": "Your data & privacy rights",
-    "dataRightsBody": "Export everything TrueLabel stores for you as JSON, or permanently delete your profile and cached scan history.",
+    "dataRightsBody": "Export everything LabelCheck stores for you as JSON, or permanently delete your profile and cached scan history.",
     "exportButton": "Export my data (JSON)",
     "deleteAccountButton": "Delete account & data",
     "deleteLocalButton": "Delete all local data",
@@ -373,7 +373,7 @@
   },
   "about": {
     "title": "About & data sources",
-    "subtitle": "TrueLabel is built for Indian shoppers to audit packaged foods transparently—with zero brand sponsorships and zero AI black-box scoring.",
+    "subtitle": "LabelCheck is built for Indian shoppers to audit packaged foods transparently—with zero brand sponsorships and zero AI black-box scoring.",
     "sourcesHeading": "Primary data sources & licenses",
     "howWeScoreLink": "How we score →",
     "independenceHeading": "Corrections & independence policy",
@@ -395,10 +395,10 @@
       "You can export all stored data as JSON or permanently delete your account and device storage at any time from Profile."
     ],
     "termsHeading": "Terms of Use & Brand Disputes",
-    "termsBody": "TrueLabel scores are deterministic computations derived from Nutri-Score (2017), UK FSA traffic-light thresholds, NOVA cues, and cited additive safety monographs. Brand correction requests are reviewed strictly against physical food label evidence—never on payment.",
+    "termsBody": "LabelCheck scores are deterministic computations derived from Nutri-Score (2017), UK FSA traffic-light thresholds, NOVA cues, and cited additive safety monographs. Brand correction requests are reviewed strictly against physical food label evidence—never on payment.",
     "odblHeading": "Open Food Facts ODbL Attribution",
     "odblBody": "Catalog barcode metadata falls back to Open Food Facts under the Open Database License (ODbL). Any derived shared database adaptations remain documented in DATA_SOURCES.md.",
     "disclaimerHeading": "Important Medical & Allergy Disclaimer",
-    "disclaimerBody": "TrueLabel is strictly informational and educational. It does not diagnose, treat, cure, or prevent any disease. Always verify ingredients and allergen warnings on the physical product wrapper before consuming."
+    "disclaimerBody": "LabelCheck is strictly informational and educational. It does not diagnose, treat, cure, or prevent any disease. Always verify ingredients and allergen warnings on the physical product wrapper before consuming."
   }
 }

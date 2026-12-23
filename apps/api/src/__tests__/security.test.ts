@@ -44,7 +44,7 @@ describe('Phase 10 security hardening, CORS, magic-byte validation & rate limits
     const app = createApiHandler({
       repository: new InMemoryDataRepository(),
       kb: KB,
-      allowedOrigins: ['https://truelabel.app'],
+      allowedOrigins: ['https://labelcheck.app'],
       offClient: new OpenFoodFactsClient({
         fetchImpl: (async () => new Response('', { status: 404 })) as typeof fetch,
       }),
@@ -60,11 +60,11 @@ describe('Phase 10 security hardening, CORS, magic-byte validation & rate limits
 
     const allowed = await app(
       new Request('https://truelabel.test/api/v1/health', {
-        headers: { origin: 'https://truelabel.app' },
+        headers: { origin: 'https://labelcheck.app' },
       }),
     );
     expect(allowed.status).toBe(200);
-    expect(allowed.headers.get('Access-Control-Allow-Origin')).toBe('https://truelabel.app');
+    expect(allowed.headers.get('Access-Control-Allow-Origin')).toBe('https://labelcheck.app');
   });
 
   it('rejects spoofed non-image payloads with 415 INVALID_IMAGE_FORMAT via magic bytes', async () => {

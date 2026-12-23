@@ -66,7 +66,7 @@ export function reportClientError(
       values: [{ type: name, value: message }],
     },
     tags: {
-      app: 'truelabel-web',
+      app: 'labelcheck-web',
       ...context,
     },
   });

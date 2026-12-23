@@ -3,7 +3,7 @@ import { API_VERSION, APP_NAME, ApiErrorSchema } from './index.js';
 
 describe('@truelabel/schemas', () => {
   it('exposes app constants', () => {
-    expect(APP_NAME).toBe('TrueLabel');
+    expect(APP_NAME).toBe('LabelCheck');
     expect(API_VERSION).toBe('v1');
   });
 

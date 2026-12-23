@@ -1,6 +1,6 @@
 # Contributor Guide: Adding Additives, Ingredients & Claim Rules
 
-TrueLabel is an evidence-first codebase. **Never invent health claims, nutrition thresholds, or safety verdicts.** Every Knowledge Base (KB) addition must pass strict Zod validation, citation checks, and unit tests.
+LabelCheck is an evidence-first codebase. **Never invent health claims, nutrition thresholds, or safety verdicts.** Every Knowledge Base (KB) addition must pass strict Zod validation, citation checks, and unit tests.
 
 ## 1. Adding an Additive (`data/additives.json`)
 

@@ -1,4 +1,4 @@
--- TrueLabel migration 0004: explicit Postgres table & schema grants for Supabase API roles.
+-- LabelCheck migration 0004: explicit Postgres table & schema grants for Supabase API roles.
 -- Ensures service_role (Secret key / service_role JWT) has full table access even on
 -- projects where SQL Editor default privileges do not auto-grant public tables to service_role.
 

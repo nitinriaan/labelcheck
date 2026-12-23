@@ -56,7 +56,7 @@ function makeSampleResponse(barcode = '8901000000002'): ProductApiResponse {
     product: {
       barcode,
       name: 'Packaged Toned Milk Dahi (Curd)',
-      brand: 'TrueLabel Fixture',
+      brand: 'LabelCheck Fixture',
       category: 'general',
       scoringCategory: 'general',
       isBeverage: false,
@@ -126,7 +126,7 @@ function makeSampleResponse(barcode = '8901000000002'): ProductApiResponse {
       allergens: [],
     },
     attribution: {
-      source: 'TrueLabel Curated Indian Fixture',
+      source: 'LabelCheck Curated Indian Fixture',
       credit: 'Verified fixture dataset',
     },
     cached: true,
@@ -156,7 +156,10 @@ describe('barcode utilities', () => {
     );
     expect(isCameraContextAllowed({ hostname: 'localhost', protocol: 'http:' }, false)).toBe(true);
     expect(
-      isCameraContextAllowed({ hostname: 'truelabel.trycloudflare.com', protocol: 'https:' }, true),
+      isCameraContextAllowed(
+        { hostname: 'labelcheck.trycloudflare.com', protocol: 'https:' },
+        true,
+      ),
     ).toBe(true);
   });
 });

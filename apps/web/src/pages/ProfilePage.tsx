@@ -206,7 +206,7 @@ export function ProfilePage() {
 
   const handleExportData = async () => {
     const payload = await exportUserAccountData(session?.accessToken);
-    triggerJsonDownload('truelabel-data-export.json', payload);
+    triggerJsonDownload('labelcheck-data-export.json', payload);
     setExportNotice(t('profile.exportDone', { count: payload.scanHistory.length }));
   };
 

@@ -1,8 +1,8 @@
-# TrueLabel — Agent Instructions
+# LabelCheck — Agent Instructions
 
 ## Overview
 
-`TrueLabel` is a mobile-first packaged food health scanner PWA (India-focused). It computes deterministic Health Star Ratings (1–5), Nutri-Score grades (A–E), traffic-light nutrition indicators, NOVA classifications, ingredient/additive breakdowns, misleading-claim flags, and profile-based warnings.
+`LabelCheck` is a mobile-first packaged food health scanner PWA (India-focused). It computes deterministic Health Star Ratings (1–5), Nutri-Score grades (A–E), traffic-light nutrition indicators, NOVA classifications, ingredient/additive breakdowns, misleading-claim flags, and profile-based warnings.
 
 **Core rule:** An AI model never decides a score. Scoring is 100% deterministic in `packages/scoring` and tested against published specifications and real Indian product fixtures.
 

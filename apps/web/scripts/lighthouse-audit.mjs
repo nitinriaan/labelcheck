@@ -59,7 +59,7 @@ const previewProc = spawn(
 previewProc.stdout?.on('data', (chunk) => previewLogs.push(String(chunk)));
 previewProc.stderr?.on('data', (chunk) => previewLogs.push(String(chunk)));
 
-const userDataDir = mkdtempSync(join(tmpdir(), 'truelabel-lh-'));
+const userDataDir = mkdtempSync(join(tmpdir(), 'labelcheck-lh-'));
 const chromeProc = spawn(
   chromium.executablePath(),
   [

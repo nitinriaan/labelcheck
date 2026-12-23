@@ -33,7 +33,7 @@ export function buildSeedEntriesFromFixtures(rootDir?: string): StoredProductEnt
     const record: ProductRecord = {
       barcode: f.input.barcode,
       name: f.input.name,
-      brand: 'TrueLabel Fixture',
+      brand: 'LabelCheck Fixture',
       category: f.id.includes('biscuit')
         ? 'biscuits'
         : f.id.includes('chips') || f.id.includes('namkeen')

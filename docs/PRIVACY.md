@@ -1,8 +1,8 @@
-# TrueLabel Privacy Policy (Plain Language)
+# LabelCheck Privacy Policy (Plain Language)
 
 _Last reviewed: 2026-12-12_
 
-TrueLabel is built to let anyone inspect packaged food labels with minimal data collection and full user control.
+LabelCheck is built to let anyone inspect packaged food labels with minimal data collection and full user control.
 
 ## 1. What Data We Store
 
@@ -13,7 +13,7 @@ TrueLabel is built to let anyone inspect packaged food labels with minimal data 
   - Row Level Security (`auth.uid() = user_id`) enforces that only you can read, update, or delete your `profiles` and `scan_history` rows.
   - Enabling **Keep health conditions strictly local-only** clears remote `conditions`, `allergies`, `is_pregnant`, and `child_age_band` from `public.profiles`.
 - **Label Photo OCR Fallback (`/api/v1/ocr`):**
-  - Images are resized/compressed on your device and hashed (SHA-256) to deduplicate repeat lookups. Only extracted structured nutrition/ingredient fields and cost metadata are cached (`public.ocr_cache`); raw photos are not permanently archived by TrueLabel.
+  - Images are resized/compressed on your device and hashed (SHA-256) to deduplicate repeat lookups. Only extracted structured nutrition/ingredient fields and cost metadata are cached (`public.ocr_cache`); raw photos are not permanently archived by LabelCheck.
 
 ## 2. What We Never Do
 

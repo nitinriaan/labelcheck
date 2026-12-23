@@ -1,10 +1,10 @@
-# TrueLabel Terms of Use & Brand Dispute Policy
+# LabelCheck Terms of Use & Brand Dispute Policy
 
 _Last reviewed: 2026-12-12_
 
 ## 1. Informational & Educational Use Only
 
-TrueLabel provides deterministic nutritional summaries, ingredient annotations, claim-rule checks, and profile-based highlights for general consumer education. **TrueLabel is not a medical device and does not provide medical advice, diagnosis, treatment, or clinical nutrition therapy.** Always verify ingredients, nutrition panels, and allergen statements printed on the physical food package before eating.
+LabelCheck provides deterministic nutritional summaries, ingredient annotations, claim-rule checks, and profile-based highlights for general consumer education. **LabelCheck is not a medical device and does not provide medical advice, diagnosis, treatment, or clinical nutrition therapy.** Always verify ingredients, nutrition panels, and allergen statements printed on the physical food package before eating.
 
 ## 2. Deterministic Scoring & Independence
 
@@ -14,7 +14,7 @@ TrueLabel provides deterministic nutritional summaries, ingredient annotations, 
 
 ## 3. Crowdsourced Data & Brand Corrections Policy
 
-- Crowdsourced product data from Open Food Facts and community OCR submissions may contain errors or batch variations; TrueLabel surfaces data-quality badges (`verified`, `complete`, `partial`, `unverified`) on every product screen.
+- Crowdsourced product data from Open Food Facts and community OCR submissions may contain errors or batch variations; LabelCheck surfaces data-quality badges (`verified`, `complete`, `partial`, `unverified`) on every product screen.
 - **Disputes & corrections:** Consumers and food manufacturers can submit correction reports (`POST /api/v1/report`). All correction requests are evaluated **strictly on verifiable physical package photography / label evidence**—never on payment or commercial requests.
 
 ## 4. Third-Party Licenses & Attribution

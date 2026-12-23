@@ -1,6 +1,6 @@
-# TrueLabel Localization & Native-Speaker Review Guide
+# LabelCheck Localization & Native-Speaker Review Guide
 
-TrueLabel ships **English (`en`)** and **Hindi (`hi`)** at MVP, with `@truelabel/i18n` structured to add Telugu (`te`), Tamil (`ta`), Bengali (`bn`), Marathi (`mr`), Kannada (`kn`), Gujarati (`gu`), or RTL languages cleanly.
+LabelCheck ships **English (`en`)** and **Hindi (`hi`)** at MVP, with `@truelabel/i18n` structured to add Telugu (`te`), Tamil (`ta`), Bengali (`bn`), Marathi (`mr`), Kannada (`kn`), Gujarati (`gu`), or RTL languages cleanly.
 
 ---
 

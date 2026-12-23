@@ -1,4 +1,4 @@
-# TrueLabel Operations Runbook
+# LabelCheck Operations Runbook
 
 ## 1. Architecture & Hosting Summary
 
@@ -17,7 +17,7 @@ Configure in Vercel project settings (never commit `.env` files; see `.env.examp
 - **Server-Side (`apps/api`):**
   - `SUPABASE_URL`
   - `SUPABASE_SERVICE_ROLE_KEY`
-  - `ALLOWED_ORIGIN` _(e.g. `https://truelabel.app,https://preview.truelabel.app`)_
+  - `ALLOWED_ORIGIN` _(e.g. `https://labelcheck.app,https://preview.labelcheck.app`)_
   - `OFF_USER_AGENT` _(required by Open Food Facts API etiquette)_
   - `OCR_LLM_API_KEY` _(server-side Gemini/OpenAI key — optional; app falls back to client Tesseract when absent)_
   - `OCR_MONTHLY_BUDGET_USD` _(default `5.00`)_

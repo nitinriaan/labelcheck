@@ -1,4 +1,4 @@
--- TrueLabel migration 0003: enrich scan_history for synced barcode & OCR scans
+-- LabelCheck migration 0003: enrich scan_history for synced barcode & OCR scans
 -- Drops rigid barcode FK so local/non-community barcode scans can sync cleanly alongside product snapshots.
 
 alter table public.scan_history

@@ -52,7 +52,7 @@ describe('Phase 4 API integration tests (mocked Open Food Facts)', () => {
   it('fetches from OFF with User-Agent, maps fields & ODbL attribution, caches in DB', async () => {
     const fetchSpy = vi.fn(async (_url: string, init?: RequestInit) => {
       const headers = new Headers(init?.headers);
-      expect(headers.get('User-Agent')).toContain('TrueLabel');
+      expect(headers.get('User-Agent')).toContain('LabelCheck');
 
       return new Response(
         JSON.stringify({
@@ -87,7 +87,7 @@ describe('Phase 4 API integration tests (mocked Open Food Facts)', () => {
     const app = createApiHandler({
       repository: repo,
       offClient: new OpenFoodFactsClient({
-        userAgent: 'TrueLabel/0.1.0 (test)',
+        userAgent: 'LabelCheck/0.1.0 (test)',
         fetchImpl: createMockOffFetch(fetchSpy),
       }),
     });

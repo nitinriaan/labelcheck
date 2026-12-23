@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const APP_NAME = 'TrueLabel' as const;
+export const APP_NAME = 'LabelCheck' as const;
 export const API_VERSION = 'v1' as const;
 
 export const ApiErrorSchema = z.object({

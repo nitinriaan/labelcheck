@@ -1,4 +1,4 @@
--- TrueLabel initial Supabase Postgres schema and Row Level Security (RLS) policies.
+-- LabelCheck initial Supabase Postgres schema and Row Level Security (RLS) policies.
 -- Matches Section 6 of the master build specification with indexes for fast category alternatives lookup.
 
 create extension if not exists pgcrypto;

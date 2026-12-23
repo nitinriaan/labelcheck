@@ -140,7 +140,7 @@ export function AboutPage() {
           Educational disclaimer
         </h2>
         <p className="text-xs leading-relaxed">
-          TrueLabel is informational only and does not diagnose, treat, cure, or prevent any
+          LabelCheck is informational only and does not diagnose, treat, cure, or prevent any
           condition. Always verify allergen statements, nutrition panels, and ingredients on the
           physical package.
         </p>

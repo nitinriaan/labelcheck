@@ -1,6 +1,6 @@
-# TrueLabel
+# LabelCheck
 
-**TrueLabel** is a mobile-first Progressive Web App (PWA) for scanning packaged food barcodes (focused on India) and delivering deterministic, evidence-based nutrition scores, ingredient breakdowns, misleading-claim flags, and personalized health warnings in English and Hindi.
+**LabelCheck** is a mobile-first Progressive Web App (PWA) for scanning packaged food barcodes (focused on India) and delivering deterministic, evidence-based nutrition scores, ingredient breakdowns, misleading-claim flags, and personalized health warnings in English and Hindi.
 
 ## Core Principles
 

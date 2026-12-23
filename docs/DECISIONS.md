@@ -1,14 +1,14 @@
 # Architectural & Engineering Decisions
 
-This log records key product, architectural, and dependency decisions made for **TrueLabel** (decision, rationale, and alternatives rejected).
+This log records key product, architectural, and dependency decisions made for **LabelCheck** (formerly `TrueLabel`; decision, rationale, and alternatives rejected).
 
 ---
 
 ## Product & Platform Defaults (Phase 0)
 
-- **App name: `TrueLabel`**
-  - _Why:_ Matches the project directory and user direction.
-  - _Alternatives rejected:_ `LabelSach` (placeholder in initial specification).
+- **App name: `LabelCheck`** _(rebranded from `TrueLabel` on 2026-12-23)_
+  - _Why:_ Avoids brand collision with an existing Indian food scanner using `TrueLabel` / `truelable.vercel.app`; clear English noun compound matching the barcode + checkmark icon. Internal `@truelabel/*` workspace scopes and `truelabel:*` `localStorage` keys remain unchanged to preserve compatibility.
+  - _Alternatives rejected:_ `TrueLabel` (existing India food-scanner collision), `CheckLabel` (reads like a button command), `LabelSach` (placeholder in initial specification).
 - **Monorepo with `pnpm` workspaces**
   - _Why:_ Fast, disk-efficient dependency linking across `apps/*` and `packages/*`, keeping `packages/scoring` cleanly isolated from browser/server code.
   - _Alternatives rejected:_ npm workspaces (slower/looser hoisting), Turborepo (unnecessary overhead at MVP scale).

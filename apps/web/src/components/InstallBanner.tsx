@@ -64,7 +64,7 @@ export function InstallBanner() {
 
   return (
     <aside
-      aria-label="Install TrueLabel app"
+      aria-label="Install LabelCheck app"
       className="rounded-2xl border border-teal-200 bg-teal-50/90 px-4 py-3 text-sm text-teal-950 shadow-sm"
     >
       <div className="flex items-start justify-between gap-3">

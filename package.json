@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "TrueLabel — Transparent, evidence-based packaged food health scanner (India-focused PWA)",
+  "description": "LabelCheck — Transparent, evidence-based packaged food health scanner (India-focused PWA)",
   "packageManager": "pnpm@9.15.4",
   "engines": {
     "node": ">=20.0.0",
