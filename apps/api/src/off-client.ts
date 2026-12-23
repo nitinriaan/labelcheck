@@ -51,7 +51,7 @@ export class OpenFoodFactsClient {
     this.userAgent =
       options.userAgent ??
       process.env.OFF_USER_AGENT ??
-      'LabelCheck/0.1.0 (https://github.com/nitinriaan/truelabel)';
+      'LabelCheck/0.1.0 (https://github.com/nitinriaan/labelcheck)';
     this.timeoutMs = options.timeoutMs ?? 8000;
     this.rateLimiter = options.rateLimiter;
     this.fetchImpl = options.fetchImpl ?? fetch;
