@@ -6,6 +6,8 @@ import { appI18n, initInitialAppLocale } from './lib/i18n.js';
 import { initMonitoring } from './lib/monitoring.js';
 import { prefetchProduct } from './lib/offline-cache.js';
 import { initTheme } from './lib/theme.js';
+import '@fontsource-variable/inter/opsz.css';
+import '@fontsource-variable/inter/opsz-italic.css';
 import './styles/index.css';
 
 initTheme();

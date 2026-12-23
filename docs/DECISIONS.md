@@ -150,6 +150,7 @@ This log records key product, architectural, and dependency decisions made for *
 | `react-router-dom`                   | `apps/web`         | Client-side routing across `/`, `/product/:barcode`, `/history`, `/about`             | Custom hash routing                                     |
 | `@zxing/browser` / `-lib`            | `apps/web`         | Cross-browser JS barcode fallback when native `BarcodeDetector` is absent             | Quagga2 (heavier bundle for EAN/UPC + image decode)     |
 | `lucide-react`                       | `apps/web`         | Accessible vector icons paired with text/color on traffic lights & actions            | Hand-rolled SVGs per button                             |
+| `@fontsource-variable/inter`         | `apps/web`         | Self-hosted Inter variable font (`opsz 14..32`, `wght 100..900`, normal & italic)     | Google Fonts CDN (blocked by strict CSP & offline PWA)  |
 | `vite` / `@vitejs/plugin-react`      | `apps/web`         | Fast ESBuild/Rolldown bundler and React JSX transform for PWA                         | Webpack / CRA                                           |
 | `tailwindcss` / `@tailwindcss/vite`  | `apps/web`         | Utility-first styling with Tailwind v4 Vite plugin                                    | CSS modules                                             |
 | `vite-plugin-pwa` / `workbox-window` | `apps/web`         | Generates `manifest.webmanifest`, Workbox SW, and client SW registration              | Hand-written Workbox build script                       |
