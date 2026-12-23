@@ -69,6 +69,7 @@ export function ProfilePage() {
   const [deleteNotice, setDeleteNotice] = useState<string | null>(null);
 
   const supabaseEnabled = isSupabaseAuthConfigured();
+  const googleAuthEnabled = import.meta.env.VITE_ENABLE_GOOGLE_AUTH === 'true';
 
   useEffect(() => {
     let active = true;
@@ -327,20 +328,26 @@ export function ProfilePage() {
                 </button>
               </form>
 
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <button
-                  type="button"
-                  disabled={authBusy}
-                  onClick={() => void handleGoogleSignIn()}
-                  className="lc-btn-secondary inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-xs font-semibold disabled:opacity-60"
-                >
-                  <LogIn className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                  {t('profile.googleButton')}
-                </button>
-                {!supabaseEnabled && (
-                  <span className="text-[11px] text-ink-muted">{t('profile.authEnvHint')}</span>
-                )}
-              </div>
+              {(googleAuthEnabled || !supabaseEnabled) && (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  {googleAuthEnabled ? (
+                    <button
+                      type="button"
+                      disabled={authBusy}
+                      onClick={() => void handleGoogleSignIn()}
+                      className="lc-btn-secondary inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-xs font-semibold disabled:opacity-60"
+                    >
+                      <LogIn className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                      {t('profile.googleButton')}
+                    </button>
+                  ) : (
+                    <span />
+                  )}
+                  {!supabaseEnabled && (
+                    <span className="text-[11px] text-ink-muted">{t('profile.authEnvHint')}</span>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         )}
