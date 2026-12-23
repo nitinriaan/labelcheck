@@ -65,21 +65,21 @@ export function InstallBanner() {
   return (
     <aside
       aria-label="Install LabelCheck app"
-      className="rounded-2xl border border-teal-200 bg-teal-50/90 px-4 py-3 text-sm text-teal-950 shadow-sm"
+      className="rounded-2xl border border-accent-line bg-accent-soft px-4 py-3.5 text-sm text-accent-soft-ink"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-2.5">
           {deferredPrompt ? (
-            <Download className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden="true" />
+            <Download className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           ) : (
-            <Share className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden="true" />
+            <Share className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           )}
           <div>
             <p className="font-semibold">{t('install.title')}</p>
             {deferredPrompt ? (
-              <p className="mt-0.5 text-xs text-teal-800">{t('install.androidBody')}</p>
+              <p className="mt-0.5 text-xs opacity-85">{t('install.androidBody')}</p>
             ) : (
-              <p className="mt-0.5 text-xs text-teal-800">{t('install.iosBody')}</p>
+              <p className="mt-0.5 text-xs opacity-85">{t('install.iosBody')}</p>
             )}
           </div>
         </div>
@@ -88,20 +88,20 @@ export function InstallBanner() {
           type="button"
           onClick={handleDismiss}
           aria-label={t('install.dismiss')}
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-teal-700 hover:bg-teal-100 focus-visible:outline-2 focus-visible:outline-teal-700"
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full opacity-80 transition hover:bg-surface/60 hover:opacity-100"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
       {deferredPrompt && (
-        <div className="mt-2.5 flex justify-end">
+        <div className="mt-3 flex justify-end">
           <button
             type="button"
             onClick={() => void handleInstall()}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+            className="lc-btn-primary inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-xs font-semibold"
           >
-            <Download className="h-4 w-4" aria-hidden="true" />
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
             {t('install.installButton')}
           </button>
         </div>

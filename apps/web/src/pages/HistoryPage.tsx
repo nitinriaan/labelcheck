@@ -124,13 +124,13 @@ export function HistoryPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-2">
-        <div>
-          <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900">
-            <History className="h-6 w-6 text-teal-700" aria-hidden="true" />
+      <div className="flex items-start justify-between gap-2">
+        <div className="space-y-1">
+          <h1 className="flex items-center gap-2 text-[26px] font-semibold text-ink sm:text-[28px]">
+            <History className="h-6 w-6 text-accent" aria-hidden="true" />
             {t('history.title')}
           </h1>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-ink-secondary">
             {session
               ? t('history.subtitleSynced', { email: session.email ?? 'signed in' })
               : t('history.subtitleLocal')}
@@ -141,7 +141,7 @@ export function HistoryPage() {
           <button
             type="button"
             onClick={() => void handleClear()}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+            className="lc-btn-secondary inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             {session ? t('history.clearHistory') : t('history.clearCache')}
@@ -150,7 +150,7 @@ export function HistoryPage() {
       </div>
 
       {syncing && (
-        <p className="text-xs font-medium text-teal-800" role="status">
+        <p className="text-xs font-medium text-accent-soft-ink" role="status">
           {t('history.syncing')}
         </p>
       )}
@@ -158,7 +158,7 @@ export function HistoryPage() {
       {items.length > 0 && (
         <div className="relative">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-ink-muted"
             aria-hidden="true"
           />
           <input
@@ -167,46 +167,46 @@ export function HistoryPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('history.filterPlaceholder')}
             aria-label={t('history.filterPlaceholder')}
-            className="min-h-11 w-full rounded-2xl border border-slate-200 bg-white pr-3 pl-10 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+            className="lc-input min-h-12 w-full rounded-full pr-4 pl-10 text-sm"
           />
         </div>
       )}
 
       {items.length === 0 ? (
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">
+        <div className="lc-card p-8 text-center text-sm text-ink-secondary">
           <p>{t('history.empty')}</p>
           <Link
             to="/"
-            className="mt-3 inline-flex min-h-10 items-center rounded-xl bg-teal-700 px-4 font-semibold text-white"
+            className="lc-btn-primary mt-4 inline-flex min-h-11 items-center rounded-full px-5 font-semibold"
           >
             {t('history.scanFirst')}
           </Link>
         </div>
       ) : filtered.length === 0 ? (
-        <p className="rounded-2xl border border-slate-200 bg-white p-4 text-center text-xs text-slate-600">
+        <p className="lc-card p-5 text-center text-xs text-ink-muted">
           {t('history.noMatch', { query })}
         </p>
       ) : (
-        <ul className="space-y-2.5">
+        <ul className="lc-card divide-y divide-line overflow-hidden p-1.5">
           {filtered.map((entry) => {
             const productUrl = entry.barcode ? `/product/${entry.barcode}` : '/scan-label';
             return (
               <li
                 key={entry.key}
-                className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs"
+                className="flex items-center justify-between gap-2 rounded-2xl p-3 transition hover:bg-surface-subtle"
               >
                 <Link to={productUrl} className="min-w-0 flex-1">
-                  <p className="truncate font-bold text-slate-900">
+                  <p className="truncate text-sm font-semibold text-ink">
                     {entry.productName ??
                       (entry.barcode
                         ? t('scan.barcodeFallbackName', { barcode: entry.barcode })
                         : 'Scanned label')}
                   </p>
-                  <p className="mt-0.5 flex flex-wrap items-center gap-1.5 truncate text-xs text-slate-500">
+                  <p className="lc-tabular mt-0.5 flex flex-wrap items-center gap-1.5 truncate text-xs text-ink-muted">
                     <span>{entry.brand ?? t('common.unknownBrand')}</span>
                     {entry.barcode && <span>· {entry.barcode}</span>}
                     <span>· {new Date(entry.timestamp).toLocaleDateString()}</span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface-subtle px-2 py-0.5 text-[10px] font-medium text-ink-secondary">
                       {entry.source === 'device' ? (
                         <>
                           <HardDrive className="h-3 w-3" aria-hidden="true" />
@@ -214,7 +214,7 @@ export function HistoryPage() {
                         </>
                       ) : (
                         <>
-                          <Cloud className="h-3 w-3 text-teal-700" aria-hidden="true" />
+                          <Cloud className="h-3 w-3 text-accent" aria-hidden="true" />
                           {entry.source === 'both'
                             ? t('history.badgeSynced')
                             : t('history.badgeCloud')}
@@ -225,7 +225,7 @@ export function HistoryPage() {
                 </Link>
                 <div className="flex shrink-0 items-center gap-2">
                   {entry.stars !== null && entry.grade && (
-                    <span className="rounded-xl bg-teal-50 px-2.5 py-1.5 text-xs font-bold text-teal-900">
+                    <span className="lc-tabular rounded-full border border-accent-line bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-soft-ink">
                       {entry.stars}★ ({entry.grade})
                     </span>
                   )}
@@ -233,9 +233,9 @@ export function HistoryPage() {
                     <Link
                       to={`/compare?left=${encodeURIComponent(entry.barcode)}`}
                       aria-label={`Compare ${entry.productName ?? entry.barcode}`}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-teal-800 hover:bg-teal-50"
+                      className="lc-btn-secondary inline-flex h-10 w-10 items-center justify-center rounded-full"
                     >
-                      <GitCompare className="h-4 w-4" aria-hidden="true" />
+                      <GitCompare className="h-4 w-4 text-accent" aria-hidden="true" />
                     </Link>
                   )}
                 </div>

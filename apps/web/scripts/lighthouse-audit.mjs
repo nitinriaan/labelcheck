@@ -177,6 +177,30 @@ try {
           score: audits[ref.id]?.score,
           displayValue: audits[ref.id]?.displayValue,
         })),
+      ...(process.env.LH_VERBOSE === '1'
+        ? {
+            failedAccessibilityAudits: (categories.accessibility?.auditRefs ?? [])
+              .filter((ref) => {
+                const score = audits[ref.id]?.score;
+                return typeof score === 'number' && score < 1;
+              })
+              .map((ref) => ({
+                id: ref.id,
+                score: audits[ref.id]?.score,
+                title: audits[ref.id]?.title,
+                items: (audits[ref.id]?.details?.items ?? []).slice(0, 8).map((it) => ({
+                  selector: it.node?.selector,
+                  snippet: it.node?.snippet,
+                  explanation: it.node?.explanation,
+                })),
+              })),
+            clsItems: (audits['layout-shifts']?.details?.items ?? []).slice(0, 6).map((it) => ({
+              score: it.score,
+              node: it.node?.selector,
+              snippet: it.node?.snippet,
+            })),
+          }
+        : {}),
     };
     results.push(summary);
   }

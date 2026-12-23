@@ -1,15 +1,204 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Noto Sans Devanagari', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-hover: var(--surface-hover);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-ink: var(--accent-soft-ink);
+  --color-accent-line: var(--accent-border);
+
+  --color-good-bg: var(--good-bg);
+  --color-good-ink: var(--good-ink);
+  --color-good-line: var(--good-border);
+  --color-good-solid: var(--good-solid);
+  --color-good-solid-ink: var(--good-solid-ink);
+
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-line: var(--warn-border);
+  --color-warn-solid: var(--warn-solid);
+  --color-warn-solid-ink: var(--warn-solid-ink);
+
+  --color-bad-bg: var(--bad-bg);
+  --color-bad-ink: var(--bad-ink);
+  --color-bad-line: var(--bad-border);
+  --color-bad-solid: var(--bad-solid);
+  --color-bad-solid-ink: var(--bad-solid-ink);
+
+  --color-info-bg: var(--info-bg);
+  --color-info-ink: var(--info-ink);
+  --color-info-line: var(--info-border);
+  --color-info-accent: var(--info-accent);
+
+  --ease-lc: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --canvas: #f7f7f5;
+  --surface: #ffffff;
+  --surface-subtle: #f1f2ed;
+  --surface-sunken: #e7e9e3;
+  --surface-hover: #eaede7;
+  --ink: #0e1512;
+  --ink-secondary: #3f4d46;
+  --ink-muted: #56645d;
+  --border: rgba(14, 21, 18, 0.085);
+  --border-strong: rgba(14, 21, 18, 0.16);
+
+  --accent: #0b6b4f;
+  --accent-hover: #08563f;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6f2ed;
+  --accent-soft-ink: #094a37;
+  --accent-border: rgba(11, 107, 79, 0.22);
+
+  --good-bg: #ebf6f0;
+  --good-ink: #0d4b33;
+  --good-border: rgba(13, 107, 68, 0.2);
+  --good-solid: #0f6e4a;
+  --good-solid-ink: #ffffff;
+
+  --warn-bg: #fcf4e1;
+  --warn-ink: #644006;
+  --warn-border: rgba(161, 98, 7, 0.24);
+  --warn-solid: #c27b0e;
+  --warn-solid-ink: #1a1204;
+
+  --bad-bg: #fceceb;
+  --bad-ink: #6d1f1b;
+  --bad-border: rgba(185, 28, 28, 0.22);
+  --bad-solid: #b42d26;
+  --bad-solid-ink: #ffffff;
+
+  --info-bg: #edf1f8;
+  --info-ink: #1d3557;
+  --info-border: rgba(45, 79, 130, 0.2);
+  --info-accent: #2c528c;
+
+  --grade-a-bg: #0f6e4a;
+  --grade-a-ink: #ffffff;
+  --grade-b-bg: #5d8a21;
+  --grade-b-ink: #0b1403;
+  --grade-c-bg: #e0aa26;
+  --grade-c-ink: #1a1302;
+  --grade-d-bg: #a8440c;
+  --grade-d-ink: #ffffff;
+  --grade-e-bg: #b42d26;
+  --grade-e-ink: #ffffff;
+
+  --shadow-card: 0 1px 2px rgba(14, 21, 18, 0.04), 0 4px 16px -8px rgba(14, 21, 18, 0.07);
+  --shadow-dock: 0 10px 28px -12px rgba(14, 21, 18, 0.18), 0 2px 6px rgba(14, 21, 18, 0.06);
+  --shadow-sheet: 0 -8px 40px rgba(14, 21, 18, 0.18);
+  --scrim: rgba(10, 13, 12, 0.48);
+  --ease-lc: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --canvas: #0a0d0c;
+  --surface: #121715;
+  --surface-subtle: #18201c;
+  --surface-sunken: #202a25;
+  --surface-hover: #222d28;
+  --ink: #f2f4f3;
+  --ink-secondary: #c0cbc5;
+  --ink-muted: #93a19a;
+  --border: rgba(242, 244, 243, 0.09);
+  --border-strong: rgba(242, 244, 243, 0.17);
+
+  --accent: #38c793;
+  --accent-hover: #53d4a5;
+  --accent-ink: #041b12;
+  --accent-soft: rgba(56, 199, 147, 0.14);
+  --accent-soft-ink: #89e8c3;
+  --accent-border: rgba(56, 199, 147, 0.28);
+
+  --good-bg: rgba(52, 199, 138, 0.12);
+  --good-ink: #8fe8c1;
+  --good-border: rgba(52, 199, 138, 0.26);
+  --good-solid: #2eb882;
+  --good-solid-ink: #051c12;
+
+  --warn-bg: rgba(235, 179, 52, 0.12);
+  --warn-ink: #f4d284;
+  --warn-border: rgba(235, 179, 52, 0.28);
+  --warn-solid: #e2b144;
+  --warn-solid-ink: #1e1503;
+
+  --bad-bg: rgba(235, 98, 88, 0.13);
+  --bad-ink: #f8b4af;
+  --bad-border: rgba(235, 98, 88, 0.28);
+  --bad-solid: #c03932;
+  --bad-solid-ink: #ffffff;
+
+  --info-bg: rgba(114, 152, 224, 0.12);
+  --info-ink: #b9cff7;
+  --info-border: rgba(114, 152, 224, 0.26);
+  --info-accent: #82aaee;
+
+  --grade-a-bg: #269c6d;
+  --grade-a-ink: #041910;
+  --grade-b-bg: #86b93c;
+  --grade-b-ink: #0c1702;
+  --grade-c-bg: #e2b33d;
+  --grade-c-ink: #1c1402;
+  --grade-d-bg: #d97336;
+  --grade-d-ink: #1d0c02;
+  --grade-e-bg: #c03932;
+  --grade-e-ink: #ffffff;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  --shadow-dock: 0 14px 36px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(242, 244, 243, 0.1);
+  --shadow-sheet: 0 -10px 44px rgba(0, 0, 0, 0.65);
+  --scrim: rgba(0, 0, 0, 0.68);
+}
+
 @layer base {
   html {
-    font-family:
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Roboto,
-      sans-serif;
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--ink);
     -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  :lang(hi) {
+    line-height: 1.6;
+  }
+
+  h1 {
+    letter-spacing: -0.03em;
+  }
+
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
   }
 
   button:not(:disabled),
@@ -17,26 +206,136 @@
   a {
     cursor: pointer;
   }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .lc-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .lc-card-subtle {
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+  }
+
+  .lc-btn-primary {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    transition:
+      background-color 160ms var(--ease-lc),
+      transform 140ms var(--ease-lc),
+      opacity 140ms var(--ease-lc);
+  }
+  .lc-btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+  }
+  .lc-btn-primary:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .lc-btn-secondary {
+    background-color: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    transition:
+      background-color 160ms var(--ease-lc),
+      border-color 160ms var(--ease-lc),
+      transform 140ms var(--ease-lc);
+  }
+  .lc-btn-secondary:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+  }
+  .lc-btn-secondary:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .lc-input {
+    background-color: var(--surface-subtle);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    transition:
+      background-color 160ms var(--ease-lc),
+      border-color 160ms var(--ease-lc);
+  }
+  .lc-input::placeholder {
+    color: var(--ink-muted);
+  }
+  .lc-input:focus {
+    background-color: var(--surface);
+    border-color: var(--accent);
+    outline: none;
+  }
+
+  .lc-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lc-skeleton {
+    background-color: var(--surface-sunken);
+  }
 }
 
 @keyframes scanline {
   0%,
   100% {
-    transform: translateY(8%);
-    opacity: 0.75;
+    transform: translateY(6%);
+    opacity: 0.72;
   }
   50% {
-    transform: translateY(88%);
+    transform: translateY(92%);
+    opacity: 1;
+  }
+}
+
+@keyframes lc-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
     opacity: 1;
   }
 }
 
 .scanline-animate {
-  animation: scanline 2.2s ease-in-out infinite;
+  animation: scanline 2.3s var(--ease-lc) infinite;
+}
+
+.lc-sheet-enter {
+  animation: lc-sheet-in 240ms var(--ease-lc);
+}
+
+.lc-backdrop-enter {
+  animation: lc-fade-in 180ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scanline-animate {
+  .scanline-animate,
+  .lc-sheet-enter,
+  .lc-backdrop-enter {
     animation: none;
+  }
+  .lc-btn-primary,
+  .lc-btn-secondary {
+    transition: none;
   }
 }

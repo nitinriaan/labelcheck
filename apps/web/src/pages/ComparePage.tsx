@@ -41,24 +41,24 @@ function MetricRow({
     (prefer === 'lower' ? rightVal < leftVal : rightVal > leftVal);
 
   return (
-    <tr className="border-t border-slate-100 text-xs">
-      <th scope="row" className="py-2.5 pr-2 text-left font-semibold text-slate-700">
+    <tr className="border-t border-line text-xs">
+      <th scope="row" className="py-3 pr-2 text-left font-medium text-ink-secondary">
         {label}
       </th>
       <td
-        className={`px-2 py-2.5 text-center font-bold ${
-          leftBetter ? 'rounded-lg bg-emerald-50 text-emerald-900' : 'text-slate-900'
+        className={`lc-tabular px-2 py-3 text-center font-semibold ${
+          leftBetter ? 'bg-good-bg text-good-ink' : 'text-ink'
         }`}
       >
-        {typeof leftVal === 'number' ? `${leftVal} ${unit}` : '—'}
+        {typeof leftVal === 'number' ? `${leftVal}${unit ? ` ${unit}` : ''}` : '—'}
         {leftBetter && <span className="ml-1 text-[10px]">✓</span>}
       </td>
       <td
-        className={`py-2.5 pl-2 text-center font-bold ${
-          rightBetter ? 'rounded-lg bg-emerald-50 text-emerald-900' : 'text-slate-900'
+        className={`lc-tabular px-2 py-3 text-center font-semibold ${
+          rightBetter ? 'bg-good-bg text-good-ink' : 'text-ink'
         }`}
       >
-        {typeof rightVal === 'number' ? `${rightVal} ${unit}` : '—'}
+        {typeof rightVal === 'number' ? `${rightVal}${unit ? ` ${unit}` : ''}` : '—'}
         {rightBetter && <span className="ml-1 text-[10px]">✓</span>}
       </td>
     </tr>
@@ -149,21 +149,18 @@ export function ComparePage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900">
-          <GitCompare className="h-6 w-6 text-teal-700" aria-hidden="true" />
+      <div className="space-y-1">
+        <h1 className="flex items-center gap-2 text-[26px] font-semibold text-ink sm:text-[28px]">
+          <GitCompare className="h-6 w-6 text-accent" aria-hidden="true" />
           {t('compare.title')}
         </h1>
-        <p className="mt-1 text-sm text-slate-600">{t('compare.subtitle')}</p>
+        <p className="text-sm text-ink-secondary">{t('compare.subtitle')}</p>
       </div>
 
-      <form
-        onSubmit={handleSubmit}
-        className="space-y-3 rounded-3xl border border-slate-200 bg-white p-4 shadow-xs"
-      >
-        <div className="grid gap-3 sm:grid-cols-2">
+      <form onSubmit={handleSubmit} className="lc-card space-y-3.5 p-4 sm:p-5">
+        <div className="grid gap-3.5 sm:grid-cols-2">
           <div>
-            <label htmlFor="compare-left" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="compare-left" className="block text-xs font-medium text-ink-secondary">
               {t('compare.leftBarcode')}
             </label>
             <input
@@ -172,7 +169,7 @@ export function ComparePage() {
               inputMode="numeric"
               value={leftInput}
               onChange={(e) => setLeftInput(e.target.value)}
-              className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 text-sm font-medium text-slate-900"
+              className="lc-input lc-tabular mt-1.5 min-h-11 w-full rounded-xl px-3 text-sm font-medium"
             />
             <select
               aria-label="Choose quick Product A"
@@ -180,7 +177,7 @@ export function ComparePage() {
               onChange={(e) => {
                 if (e.target.value) setLeftInput(e.target.value);
               }}
-              className="mt-1.5 min-h-9 w-full rounded-xl border border-slate-200 bg-white px-2.5 text-xs text-slate-700"
+              className="lc-input mt-2 min-h-10 w-full rounded-xl px-2.5 text-xs"
             >
               <option value="">Pick sample / history...</option>
               {quickOptions.map((opt) => (
@@ -192,7 +189,7 @@ export function ComparePage() {
           </div>
 
           <div>
-            <label htmlFor="compare-right" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="compare-right" className="block text-xs font-medium text-ink-secondary">
               {t('compare.rightBarcode')}
             </label>
             <input
@@ -201,7 +198,7 @@ export function ComparePage() {
               inputMode="numeric"
               value={rightInput}
               onChange={(e) => setRightInput(e.target.value)}
-              className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 text-sm font-medium text-slate-900"
+              className="lc-input lc-tabular mt-1.5 min-h-11 w-full rounded-xl px-3 text-sm font-medium"
             />
             <select
               aria-label="Choose quick Product B"
@@ -209,7 +206,7 @@ export function ComparePage() {
               onChange={(e) => {
                 if (e.target.value) setRightInput(e.target.value);
               }}
-              className="mt-1.5 min-h-9 w-full rounded-xl border border-slate-200 bg-white px-2.5 text-xs text-slate-700"
+              className="lc-input mt-2 min-h-10 w-full rounded-xl px-2.5 text-xs"
             >
               <option value="">Pick sample / history...</option>
               {quickOptions.map((opt) => (
@@ -223,7 +220,7 @@ export function ComparePage() {
 
         <button
           type="submit"
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-teal-700 text-sm font-semibold text-white hover:bg-teal-800"
+          className="lc-btn-primary inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold"
         >
           <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
           {t('compare.compareButton')}
@@ -233,7 +230,7 @@ export function ComparePage() {
       {(leftSlot.error || rightSlot.error) && (
         <div
           role="alert"
-          className="space-y-1 rounded-2xl border border-red-200 bg-red-50 p-3 text-xs text-red-950"
+          className="space-y-1 rounded-2xl border border-bad-line bg-bad-bg p-3.5 text-xs text-bad-ink"
         >
           {leftSlot.error && (
             <p className="flex items-center gap-1.5">
@@ -251,16 +248,18 @@ export function ComparePage() {
       )}
 
       {(leftSlot.loading || rightSlot.loading) && (
-        <div className="h-48 animate-pulse rounded-3xl border border-slate-200 bg-white p-5" />
+        <div aria-busy="true" className="lc-card p-5">
+          <div className="lc-skeleton h-40 rounded-2xl" />
+        </div>
       )}
 
       {leftData && rightData && (
         <section
           aria-label="Product comparison table"
-          className="overflow-x-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5"
+          className="lc-card overflow-x-auto p-4 sm:p-5"
         >
           <div className="mb-3 flex items-center justify-between gap-2 text-xs">
-            <span className="inline-flex items-center gap-1 font-semibold text-emerald-800">
+            <span className="inline-flex items-center gap-1.5 font-medium text-good-ink">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />✓ indicates favourable value on
               that metric
             </span>
@@ -268,14 +267,14 @@ export function ComparePage() {
 
           <table className="w-full border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 text-xs">
-                <th scope="col" className="w-1/3 py-2 text-left text-slate-500">
+              <tr className="border-b border-line-strong text-xs">
+                <th scope="col" className="w-1/3 py-2.5 text-left font-medium text-ink-muted">
                   Metric
                 </th>
-                <th scope="col" className="w-1/3 px-2 py-2 text-center font-bold text-slate-900">
+                <th scope="col" className="w-1/3 px-2 py-2.5 text-center font-semibold text-ink">
                   {leftData.product.name ?? leftData.product.barcode}
                 </th>
-                <th scope="col" className="w-1/3 py-2 pl-2 text-center font-bold text-slate-900">
+                <th scope="col" className="w-1/3 px-2 py-2.5 text-center font-semibold text-ink">
                   {rightData.product.name ?? rightData.product.barcode}
                 </th>
               </tr>
@@ -288,14 +287,14 @@ export function ComparePage() {
                 unit="★"
                 prefer="higher"
               />
-              <tr className="border-t border-slate-100 text-xs">
-                <th scope="row" className="py-2.5 pr-2 text-left font-semibold text-slate-700">
+              <tr className="border-t border-line text-xs">
+                <th scope="row" className="py-3 pr-2 text-left font-medium text-ink-secondary">
                   {t('compare.metrics.grade')}
                 </th>
-                <td className="px-2 py-2.5 text-center font-bold text-slate-900">
+                <td className="lc-tabular px-2 py-3 text-center font-semibold text-ink">
                   {leftData.score.nutriScore.grade} ({leftData.score.nutriScore.points} pts)
                 </td>
-                <td className="py-2.5 pl-2 text-center font-bold text-slate-900">
+                <td className="lc-tabular px-2 py-3 text-center font-semibold text-ink">
                   {rightData.score.nutriScore.grade} ({rightData.score.nutriScore.points} pts)
                 </td>
               </tr>

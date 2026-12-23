@@ -41,26 +41,25 @@ export function ScanPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">{t('scan.title')}</h1>
-        <p className="text-sm text-slate-600">{t('scan.subtitle')}</p>
+    <div className="space-y-5">
+      <div className="space-y-1.5 px-0.5">
+        <h1 className="text-[28px] font-semibold leading-tight text-ink sm:text-[32px]">
+          {t('scan.title')}
+        </h1>
+        <p className="text-sm leading-relaxed text-ink-secondary">{t('scan.subtitle')}</p>
       </div>
 
       <BarcodeScannerView onBarcodeDetected={handleDetected} />
 
       <InstallBanner />
 
-      <section
-        aria-label="Manual barcode entry"
-        className="rounded-3xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5"
-      >
+      <section aria-label="Manual barcode entry" className="lc-card p-4 sm:p-5">
         <form onSubmit={handleManualSubmit} noValidate className="space-y-3">
           <label
             htmlFor="manual-barcode-input"
-            className="flex items-center gap-2 text-sm font-semibold text-slate-900"
+            className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-ink-muted"
           >
-            <Barcode className="h-4 w-4 text-teal-700" aria-hidden="true" />
+            <Barcode className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             {t('scan.manualLabel')}
           </label>
           <div className="flex flex-col gap-2 sm:flex-row">
@@ -77,36 +76,41 @@ export function ScanPage() {
               }}
               aria-invalid={Boolean(validationError)}
               aria-describedby={validationError ? 'manual-barcode-error' : undefined}
-              className="min-h-12 flex-1 rounded-2xl border border-slate-300 bg-slate-50 px-4 text-base font-medium tracking-wider text-slate-900 placeholder:tracking-normal placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none"
+              className="lc-input lc-tabular min-h-12 flex-1 rounded-full px-4 text-[15px] font-medium tracking-wider placeholder:tracking-normal"
             />
             <button
               type="submit"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-teal-700 px-5 text-sm font-semibold text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+              className="lc-btn-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold"
             >
               <span>{t('scan.checkProduct')}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="flex justify-end">
+          <div className="flex items-center justify-between gap-2">
+            {validationError ? (
+              <p
+                id="manual-barcode-error"
+                role="alert"
+                className="text-xs font-medium text-bad-ink"
+              >
+                {validationError}
+              </p>
+            ) : (
+              <span />
+            )}
             <Link
               to="/scan-label"
-              className="text-xs font-semibold text-teal-800 underline hover:text-teal-950"
+              className="text-xs font-semibold text-accent-soft-ink underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
             >
               {t('scan.photoFallbackLink')}
             </Link>
           </div>
-
-          {validationError && (
-            <p id="manual-barcode-error" role="alert" className="text-xs font-medium text-red-700">
-              {validationError}
-            </p>
-          )}
         </form>
 
-        <div className="mt-4 border-t border-slate-100 pt-3">
-          <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-            <Sparkles className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+        <div className="mt-4 border-t border-line pt-3.5">
+          <p className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+            <Sparkles className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             {t('scan.trySamples')}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -115,7 +119,7 @@ export function ScanPage() {
                 key={sample.barcode}
                 type="button"
                 onClick={() => void navigate(`/product/${sample.barcode}`)}
-                className="inline-flex min-h-9 items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-900"
+                className="inline-flex min-h-9 items-center rounded-full border border-line bg-surface-subtle px-3.5 py-1 text-xs font-medium text-ink-secondary transition hover:border-accent-line hover:bg-accent-soft hover:text-accent-soft-ink active:scale-[0.97]"
               >
                 {sample.label}
               </button>
@@ -125,35 +129,35 @@ export function ScanPage() {
       </section>
 
       {recentScans.length > 0 && (
-        <section
-          aria-label="Recent offline cached scans"
-          className="rounded-3xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5"
-        >
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-              <History className="h-4 w-4 text-teal-700" aria-hidden="true" />
+        <section aria-label="Recent offline cached scans" className="lc-card p-4 sm:p-5">
+          <div className="mb-2 flex items-center justify-between">
+            <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">
+              <History className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               {t('scan.recentTitle')}
             </h2>
-            <Link to="/history" className="text-xs font-semibold text-teal-700 hover:underline">
+            <Link
+              to="/history"
+              className="text-xs font-semibold text-accent-soft-ink hover:underline"
+            >
               {t('scan.viewAll')}
             </Link>
           </div>
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-line">
             {recentScans.map((item) => (
               <li key={item.barcode}>
                 <Link
                   to={`/product/${item.barcode}`}
-                  className="flex min-h-12 items-center justify-between gap-3 py-2.5 text-sm hover:bg-slate-50"
+                  className="-mx-2 flex min-h-13 items-center justify-between gap-3 rounded-xl px-2 py-2.5 text-sm transition hover:bg-surface-subtle"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-semibold text-slate-900">
+                    <p className="truncate font-semibold text-ink">
                       {item.name ?? t('scan.barcodeFallbackName', { barcode: item.barcode })}
                     </p>
-                    <p className="truncate text-xs text-slate-600">
+                    <p className="lc-tabular truncate text-xs text-ink-muted">
                       {item.brand ?? t('common.unknownBrand')} · {item.barcode}
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800">
+                  <span className="lc-tabular shrink-0 rounded-full border border-line bg-surface-subtle px-2.5 py-1 text-xs font-semibold text-ink">
                     {item.stars ?? '—'}★ · {item.grade ?? '—'}
                   </span>
                 </Link>

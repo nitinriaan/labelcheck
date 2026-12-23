@@ -50,8 +50,8 @@ export default defineConfig({
         short_name: 'LabelCheck',
         description:
           'Transparent, deterministic packaged food health scanner for India with offline caching.',
-        theme_color: '#0f766e',
-        background_color: '#f8fafc',
+        theme_color: '#0B6B4F',
+        background_color: '#F7F7F5',
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',

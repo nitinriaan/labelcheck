@@ -62,7 +62,8 @@ export function ReportErrorModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 p-0 sm:items-center sm:p-4"
+      className="lc-backdrop-enter fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4"
+      style={{ backgroundColor: 'var(--scrim)' }}
       onClick={onClose}
     >
       <div
@@ -70,21 +71,24 @@ export function ReportErrorModal({
         aria-modal="true"
         aria-labelledby="report-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl"
+        style={{ boxShadow: 'var(--shadow-sheet)' }}
+        className="lc-sheet-enter w-full max-w-md rounded-t-[1.75rem] border border-line bg-surface p-5 text-ink sm:rounded-[1.75rem]"
       >
-        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-surface-sunken sm:hidden" />
+
+        <div className="flex items-center justify-between border-b border-line pb-3">
           <h2
             id="report-modal-title"
-            className="flex items-center gap-2 text-base font-extrabold text-slate-900"
+            className="flex items-center gap-2 text-base font-semibold text-ink"
           >
-            <Flag className="h-4 w-4 text-teal-700" aria-hidden="true" />
+            <Flag className="h-4 w-4 text-accent" aria-hidden="true" />
             {t('report.title')}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={t('common.close')}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface-subtle text-ink-secondary transition hover:bg-surface-hover hover:text-ink"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -92,14 +96,11 @@ export function ReportErrorModal({
 
         {successId ? (
           <div className="mt-4 space-y-3 text-sm">
-            <div className="flex items-start gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-emerald-950">
-              <CheckCircle2
-                className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
-                aria-hidden="true"
-              />
+            <div className="flex items-start gap-2.5 rounded-2xl border border-good-line bg-good-bg p-3.5 text-good-ink">
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
               <div>
                 <p className="font-semibold">{t('report.submittedTitle')}</p>
-                <p className="mt-0.5 text-xs text-emerald-800">
+                <p className="mt-0.5 text-xs opacity-85">
                   {t('report.submittedBody', { id: successId })}
                 </p>
               </div>
@@ -110,22 +111,25 @@ export function ReportErrorModal({
                 setSuccessId(null);
                 onClose();
               }}
-              className="min-h-11 w-full rounded-2xl bg-teal-700 text-sm font-semibold text-white"
+              className="lc-btn-primary min-h-11 w-full rounded-full text-sm font-semibold"
             >
               {t('common.done')}
             </button>
           </div>
         ) : (
-          <form onSubmit={(e) => void handleSubmit(e)} className="mt-4 space-y-3 text-sm">
+          <form onSubmit={(e) => void handleSubmit(e)} className="mt-4 space-y-3.5 text-sm">
             <div>
-              <label htmlFor="report-field" className="block text-xs font-semibold text-slate-700">
+              <label
+                htmlFor="report-field"
+                className="block text-xs font-medium text-ink-secondary"
+              >
                 {t('report.fieldLabel')}
               </label>
               <select
                 id="report-field"
                 value={field}
                 onChange={(e) => setField(e.target.value as ReportCorrectionRequest['field'])}
-                className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900"
+                className="lc-input mt-1 min-h-11 w-full rounded-xl px-3 text-sm"
               >
                 {REPORT_FIELD_KEYS.map((key) => (
                   <option key={key} value={key}>
@@ -138,7 +142,7 @@ export function ReportErrorModal({
             <div>
               <label
                 htmlFor="report-suggested"
-                className="block text-xs font-semibold text-slate-700"
+                className="block text-xs font-medium text-ink-secondary"
               >
                 {t('report.valueLabel')}
               </label>
@@ -148,12 +152,12 @@ export function ReportErrorModal({
                 value={suggestedValue}
                 onChange={(e) => setSuggestedValue(e.target.value)}
                 placeholder="e.g. Sugars per 100g: 18.5 g (label photo batch 2026)"
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none"
+                className="lc-input mt-1 w-full rounded-xl p-3 text-sm"
               />
             </div>
 
             <div>
-              <label htmlFor="report-note" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="report-note" className="block text-xs font-medium text-ink-secondary">
                 {t('report.noteLabel')}
               </label>
               <input
@@ -162,12 +166,12 @@ export function ReportErrorModal({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Batch / pack size context"
-                className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 text-sm text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none"
+                className="lc-input mt-1 min-h-11 w-full rounded-xl px-3 text-sm"
               />
             </div>
 
             {error && (
-              <p role="alert" className="text-xs font-medium text-red-700">
+              <p role="alert" className="text-xs font-medium text-bad-ink">
                 {error}
               </p>
             )}
@@ -175,7 +179,7 @@ export function ReportErrorModal({
             <button
               type="submit"
               disabled={submitting}
-              className="min-h-11 w-full rounded-2xl bg-teal-700 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60"
+              className="lc-btn-primary min-h-11 w-full rounded-full text-sm font-semibold disabled:opacity-60"
             >
               {submitting ? t('report.submitting') : t('report.submit')}
             </button>

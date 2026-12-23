@@ -5,8 +5,10 @@ import { App } from './App.js';
 import { appI18n, initInitialAppLocale } from './lib/i18n.js';
 import { initMonitoring } from './lib/monitoring.js';
 import { prefetchProduct } from './lib/offline-cache.js';
+import { initTheme } from './lib/theme.js';
 import './styles/index.css';
 
+initTheme();
 initMonitoring();
 
 // When landing directly on a product URL, fetch both its chunk and API payload in parallel.

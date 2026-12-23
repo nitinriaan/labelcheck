@@ -165,8 +165,11 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
   const canRetryError = errorCode ? CAN_RETRY_ERRORS.has(errorCode) : false;
 
   return (
-    <section aria-label="Barcode camera scanner" className="space-y-3">
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 shadow-md">
+    <section aria-label="Barcode camera scanner" className="space-y-2.5">
+      <div
+        className="overflow-hidden rounded-[1.75rem] border border-line bg-[#0B100E]"
+        style={{ boxShadow: 'var(--shadow-card)' }}
+      >
         <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10]">
           <video
             ref={videoRef}
@@ -181,9 +184,14 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 flex items-center justify-center p-6"
             >
-              <div className="relative h-44 w-full max-w-xs rounded-2xl border-2 border-teal-300/90 shadow-[0_0_0_9999px_rgba(2,6,23,0.42)]">
-                <div className="scanline-animate h-0.5 w-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-                <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-slate-900/85 px-3 py-0.5 text-xs font-medium text-teal-100">
+              <div className="relative h-44 w-full max-w-xs rounded-2xl border border-white/25 bg-black/10">
+                {/* Precision corner reticles */}
+                <span className="absolute -top-0.5 -left-0.5 h-6 w-6 rounded-tl-2xl border-t-2 border-l-2 border-[#4CE0AA]" />
+                <span className="absolute -top-0.5 -right-0.5 h-6 w-6 rounded-tr-2xl border-t-2 border-r-2 border-[#4CE0AA]" />
+                <span className="absolute -bottom-0.5 -left-0.5 h-6 w-6 rounded-bl-2xl border-b-2 border-l-2 border-[#4CE0AA]" />
+                <span className="absolute -right-0.5 -bottom-0.5 h-6 w-6 rounded-br-2xl border-r-2 border-b-2 border-[#4CE0AA]" />
+                <div className="scanline-animate h-0.5 w-full rounded-full bg-[#4CE0AA] shadow-[0_0_12px_rgba(76,224,170,0.85)]" />
+                <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-[#0B100E]/85 px-3 py-1 text-[11px] font-medium text-[#E5F7F0]">
                   {t('scanner.pointHint')}
                 </span>
               </div>
@@ -191,20 +199,24 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
           )}
 
           {status === 'starting' && cameraActive && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/90 p-6 text-center text-slate-200">
-              <Camera className="h-8 w-8 text-teal-300" aria-hidden="true" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 bg-[#0D1311] p-6 text-center text-[#D8E2DD]">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-[#4CE0AA]">
+                <Camera className="h-5 w-5" aria-hidden="true" />
+              </span>
               <p className="text-sm font-medium">{t('scanner.starting')}</p>
             </div>
           )}
 
           {!cameraActive && status !== 'error' && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950 p-6 text-center text-slate-200">
-              <CameraOff className="h-8 w-8 text-slate-400" aria-hidden="true" />
-              <p className="text-sm text-slate-300">Camera paused to save battery.</p>
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#0D1311] p-6 text-center text-[#E5ECE9]">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-[#9AA8A1]">
+                <CameraOff className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="text-sm text-[#B8C4BE]">Camera paused to save battery.</p>
               <button
                 type="button"
                 onClick={() => setCameraActive(true)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-600"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#38C793] px-5 text-sm font-semibold text-[#041B12] transition hover:bg-[#53D4A5] active:scale-[0.98]"
               >
                 <Camera className="h-4 w-4" aria-hidden="true" />
                 Resume Camera
@@ -215,12 +227,16 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
           {status === 'error' && errorCode && (
             <div
               role="alert"
-              className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-900 p-6 text-center text-slate-100"
+              className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#101614] p-6 text-center text-[#F2F4F3]"
             >
-              <CameraOff className="h-9 w-9 text-amber-400" aria-hidden="true" />
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E2B144]/30 bg-[#E2B144]/12 text-[#F4D284]">
+                <CameraOff className="h-5 w-5" aria-hidden="true" />
+              </span>
               <div className="max-w-sm space-y-1">
-                <p className="text-base font-semibold">{t(`scanner.errors.${errorCode}.title`)}</p>
-                <p className="text-xs leading-relaxed text-slate-300">
+                <p className="text-[15px] font-semibold">
+                  {t(`scanner.errors.${errorCode}.title`)}
+                </p>
+                <p className="text-xs leading-relaxed text-[#A7B5AE]">
                   {t(`scanner.errors.${errorCode}.detail`)}
                 </p>
               </div>
@@ -231,7 +247,7 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
                     setCameraActive(true);
                     setRetryToken((n) => n + 1);
                   }}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-600"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#38C793] px-5 text-sm font-semibold text-[#041B12] transition hover:bg-[#53D4A5] active:scale-[0.98]"
                 >
                   <RefreshCw className="h-4 w-4" aria-hidden="true" />
                   {t('common.retry')}
@@ -241,46 +257,44 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
           )}
         </div>
 
-        {/* Scanner toolbar */}
-        <div className="flex min-h-13 flex-nowrap items-center justify-between gap-2 overflow-x-auto border-t border-slate-800 bg-slate-900/95 px-3 py-2 text-xs text-slate-200">
-          <div className="flex items-center gap-2">
+        {/* Integrated quick-action dock */}
+        <div className="flex min-h-14 flex-nowrap items-center justify-between gap-2 overflow-x-auto border-t border-white/10 bg-[#0E1412] px-3 py-2 text-xs text-[#E4ECE8]">
+          <span
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
+              status === 'scanning'
+                ? 'border-[#38C793]/35 bg-[#38C793]/14 text-[#89E8C3]'
+                : 'border-white/10 bg-white/6 text-[#BAC6C0]'
+            }`}
+          >
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-medium ${
-                status === 'scanning'
-                  ? 'bg-emerald-950 text-emerald-300 ring-1 ring-emerald-700/60'
-                  : 'bg-slate-800 text-slate-300'
+              className={`h-1.5 w-1.5 rounded-full ${
+                status === 'scanning' ? 'bg-[#4CE0AA]' : 'bg-[#7A8881]'
               }`}
-            >
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  status === 'scanning' ? 'bg-emerald-400' : 'bg-slate-500'
-                }`}
-                aria-hidden="true"
-              />
-              {status === 'scanning'
-                ? engine === 'native'
-                  ? 'Native Detector'
-                  : 'ZXing Scanner'
-                : status === 'error'
-                  ? 'Camera Off'
-                  : status === 'starting'
-                    ? 'Initializing'
-                    : 'Paused'}
-            </span>
-          </div>
+              aria-hidden="true"
+            />
+            {status === 'scanning'
+              ? engine === 'native'
+                ? 'Native Detector'
+                : 'ZXing Scanner'
+              : status === 'error'
+                ? 'Camera Off'
+                : status === 'starting'
+                  ? 'Initializing'
+                  : 'Paused'}
+          </span>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             {torchSupported && status === 'scanning' && (
               <button
                 type="button"
                 onClick={() => void handleToggleTorch()}
                 aria-pressed={torchOn}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-slate-800 px-3 py-1.5 font-medium text-slate-100 hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-teal-400"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/8 px-3 font-medium text-[#F2F4F3] transition hover:bg-white/14 active:scale-[0.97]"
               >
                 {torchOn ? (
-                  <FlashlightOff className="h-4 w-4 text-amber-300" aria-hidden="true" />
+                  <FlashlightOff className="h-3.5 w-3.5 text-[#F4D284]" aria-hidden="true" />
                 ) : (
-                  <Flashlight className="h-4 w-4" aria-hidden="true" />
+                  <Flashlight className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
                 <span>{torchOn ? 'Torch Off' : 'Torch'}</span>
               </button>
@@ -290,9 +304,9 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
               <button
                 type="button"
                 onClick={handleSwitchCamera}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-slate-800 px-3 py-1.5 font-medium text-slate-100 hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-teal-400"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/8 px-3 font-medium text-[#F2F4F3] transition hover:bg-white/14 active:scale-[0.97]"
               >
-                <SwitchCamera className="h-4 w-4" aria-hidden="true" />
+                <SwitchCamera className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Switch</span>
               </button>
             )}
@@ -301,9 +315,9 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
               <button
                 type="button"
                 onClick={() => setCameraActive(false)}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-slate-800 px-3 py-1.5 font-medium text-slate-100 hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-teal-400"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/8 px-3 font-medium text-[#F2F4F3] transition hover:bg-white/14 active:scale-[0.97]"
               >
-                <CameraOff className="h-4 w-4" aria-hidden="true" />
+                <CameraOff className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Pause</span>
               </button>
             )}
@@ -311,9 +325,9 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-slate-800 px-3 py-1.5 font-medium text-slate-100 hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-teal-400"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[#38C793]/30 bg-[#38C793]/16 px-3.5 font-medium text-[#A9F0D4] transition hover:bg-[#38C793]/24 active:scale-[0.97]"
             >
-              <ImageUp className="h-4 w-4" aria-hidden="true" />
+              <ImageUp className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t('scanner.uploadBarcode')}</span>
             </button>
             <input
@@ -331,7 +345,7 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
       <p
         role="status"
         aria-live="polite"
-        className="h-5 truncate px-1 text-xs font-medium text-slate-600"
+        className="h-5 truncate px-1 text-xs font-medium text-ink-muted"
       >
         {announcement}
       </p>

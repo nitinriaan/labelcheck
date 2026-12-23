@@ -19,15 +19,15 @@ export type SelectedSheetItem =
 
 const CONCERN_STYLE: Record<ConcernLevel, { badge: string; Icon: typeof CheckCircle2 }> = {
   low: {
-    badge: 'border-emerald-300 bg-emerald-50 text-emerald-900',
+    badge: 'border-good-line bg-good-bg text-good-ink',
     Icon: CheckCircle2,
   },
   moderate: {
-    badge: 'border-amber-300 bg-amber-50 text-amber-900',
+    badge: 'border-warn-line bg-warn-bg text-warn-ink',
     Icon: AlertTriangle,
   },
   high: {
-    badge: 'border-red-300 bg-red-50 text-red-900',
+    badge: 'border-bad-line bg-bad-bg text-bad-ink',
     Icon: OctagonAlert,
   },
 };
@@ -93,7 +93,8 @@ export function IngredientDetailSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 p-0 sm:items-center sm:p-4"
+      className="lc-backdrop-enter fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4"
+      style={{ backgroundColor: 'var(--scrim)' }}
       onClick={onClose}
     >
       <div
@@ -101,11 +102,14 @@ export function IngredientDetailSheet({
         aria-modal="true"
         aria-labelledby="ingredient-sheet-title"
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl"
+        style={{ boxShadow: 'var(--shadow-sheet)' }}
+        className="lc-sheet-enter max-h-[86dvh] w-full max-w-lg overflow-y-auto rounded-t-[1.75rem] border border-line bg-surface p-5 text-ink sm:rounded-[1.75rem]"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-surface-sunken sm:hidden" />
+
+        <div className="flex items-start justify-between gap-3 border-b border-line pb-3.5">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-teal-800">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-accent-soft-ink">
               <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="capitalize">
                 {isAdditive
@@ -117,7 +121,7 @@ export function IngredientDetailSheet({
             </div>
             <h2
               id="ingredient-sheet-title"
-              className="mt-1 text-lg font-extrabold tracking-tight text-slate-900"
+              className="mt-1 text-lg font-semibold tracking-tight text-ink"
             >
               {title}
             </h2>
@@ -127,49 +131,47 @@ export function IngredientDetailSheet({
             type="button"
             onClick={onClose}
             aria-label={t('sheet.closeAria')}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface-subtle text-ink-secondary transition hover:bg-surface-hover hover:text-ink"
           >
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-4 space-y-4 text-sm text-slate-700">
+        <div className="mt-4 space-y-4 text-sm text-ink-secondary">
           {concernStyle && kbEntry && (
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${concernStyle.badge}`}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${concernStyle.badge}`}
               >
                 <ConcernIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 {t(`sheet.concern.${kbEntry.concern_level}`)}
               </span>
-              <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700">
+              <span className="rounded-full border border-line bg-surface-subtle px-3 py-1 text-xs font-medium text-ink-secondary">
                 {t('sheet.evidenceStrength', { level: kbEntry.evidence_strength })}
               </span>
             </div>
           )}
 
           {isAdditive && (
-            <p className="rounded-2xl bg-slate-50 p-3 text-slate-800">
+            <p className="lc-card-subtle p-3.5 text-ink">
               <span className="font-semibold">{t('sheet.purpose')}</span> {localizedAddPurpose}
             </p>
           )}
 
-          {isIngredient && (
-            <p className="rounded-2xl bg-slate-50 p-3 text-slate-800">{localizedIngSummary}</p>
-          )}
+          {isIngredient && <p className="lc-card-subtle p-3.5 text-ink">{localizedIngSummary}</p>}
 
           {item.kind === 'parsed' && (
-            <p className="rounded-2xl bg-slate-50 p-3 text-slate-800">
+            <p className="lc-card-subtle p-3.5 text-ink">
               {t('sheet.uncataloged', { rank: item.parsed.rank, raw: item.parsed.raw })}
             </p>
           )}
 
           {kbEntry && kbEntry.merits.length > 0 && (
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wide text-emerald-900">
+              <h3 className="text-[11px] font-semibold uppercase tracking-wider text-good-ink">
                 {t('sheet.benefitsHeading')}
               </h3>
-              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-slate-700">
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-ink-secondary">
                 {kbEntry.merits.map((m) => (
                   <li key={m}>{m}</li>
                 ))}
@@ -179,10 +181,10 @@ export function IngredientDetailSheet({
 
           {kbEntry && kbEntry.demerits.length > 0 && (
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wide text-amber-900">
+              <h3 className="text-[11px] font-semibold uppercase tracking-wider text-warn-ink">
                 {t('sheet.notesHeading')}
               </h3>
-              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-slate-700">
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-ink-secondary">
                 {kbEntry.demerits.map((d) => (
                   <li key={d}>{d}</li>
                 ))}
@@ -191,26 +193,26 @@ export function IngredientDetailSheet({
           )}
 
           {isAdditive && item.entry.who_should_be_careful.length > 0 && (
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
-              <p className="font-bold">{t('sheet.carefulHeading')}</p>
+            <div className="rounded-2xl border border-warn-line bg-warn-bg p-3.5 text-xs text-warn-ink">
+              <p className="font-semibold">{t('sheet.carefulHeading')}</p>
               <p className="mt-1">{item.entry.who_should_be_careful.join(', ')}</p>
-              <p className="mt-1.5 text-[11px] text-amber-900">{item.entry.regulatory_notes}</p>
+              <p className="mt-1.5 text-[11px] opacity-85">{item.entry.regulatory_notes}</p>
             </div>
           )}
 
           {kbEntry && (
-            <div className="border-t border-slate-100 pt-3">
-              <p className="text-xs font-semibold text-slate-900">
+            <div className="border-t border-line pt-3.5">
+              <p className="text-xs font-semibold text-ink">
                 {t('sheet.sourcesHeading', { date: kbEntry.last_reviewed })}
               </p>
-              <ul className="mt-1.5 space-y-1">
+              <ul className="mt-2 space-y-1.5">
                 {kbEntry.sources.map((src) => (
                   <li key={src.url}>
                     <a
                       href={src.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-teal-800 underline"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-accent-soft-ink underline underline-offset-2"
                     >
                       {src.title}
                       <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />

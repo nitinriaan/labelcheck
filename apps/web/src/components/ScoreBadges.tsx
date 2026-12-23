@@ -2,44 +2,50 @@ import { AlertTriangle, CheckCircle2, OctagonAlert, ShieldCheck, Star } from 'lu
 import { useTranslation } from 'react-i18next';
 import type { DataQuality, NutriGrade, ScoreResult, TrafficLightLevel } from '@truelabel/schemas';
 
-const GRADE_BG: Record<NutriGrade, string> = {
-  A: 'bg-emerald-700 text-white border-emerald-800',
-  B: 'bg-lime-600 text-slate-950 border-lime-700',
-  C: 'bg-amber-400 text-slate-950 border-amber-500',
-  D: 'bg-orange-600 text-white border-orange-700',
-  E: 'bg-red-700 text-white border-red-800',
+const GRADE_VARS: Record<NutriGrade, { bg: string; ink: string }> = {
+  A: { bg: 'var(--grade-a-bg)', ink: 'var(--grade-a-ink)' },
+  B: { bg: 'var(--grade-b-bg)', ink: 'var(--grade-b-ink)' },
+  C: { bg: 'var(--grade-c-bg)', ink: 'var(--grade-c-ink)' },
+  D: { bg: 'var(--grade-d-bg)', ink: 'var(--grade-d-ink)' },
+  E: { bg: 'var(--grade-e-bg)', ink: 'var(--grade-e-ink)' },
 };
+
+const ALL_GRADES: NutriGrade[] = ['A', 'B', 'C', 'D', 'E'];
 
 const TRAFFIC_STYLES: Record<
   TrafficLightLevel,
   {
     container: string;
-    badge: string;
+    pill: string;
+    dot: string;
     Icon: typeof CheckCircle2;
   }
 > = {
   green: {
-    container: 'border-emerald-200 bg-emerald-50/70 text-emerald-950',
-    badge: 'bg-emerald-700 text-white',
+    container: 'border-good-line bg-good-bg text-good-ink',
+    pill: 'bg-good-solid text-good-solid-ink',
+    dot: 'bg-good-solid',
     Icon: CheckCircle2,
   },
   yellow: {
-    container: 'border-amber-200 bg-amber-50/80 text-amber-950',
-    badge: 'bg-amber-500 text-slate-950',
+    container: 'border-warn-line bg-warn-bg text-warn-ink',
+    pill: 'bg-warn-solid text-warn-solid-ink',
+    dot: 'bg-warn-solid',
     Icon: AlertTriangle,
   },
   red: {
-    container: 'border-red-200 bg-red-50/80 text-red-950',
-    badge: 'bg-red-700 text-white',
+    container: 'border-bad-line bg-bad-bg text-bad-ink',
+    pill: 'bg-bad-solid text-bad-solid-ink',
+    dot: 'bg-bad-solid',
     Icon: OctagonAlert,
   },
 };
 
 const DATA_QUALITY_STYLE: Record<DataQuality, string> = {
-  verified: 'bg-emerald-100 text-emerald-900 border-emerald-300',
-  complete: 'bg-teal-100 text-teal-900 border-teal-300',
-  partial: 'bg-amber-100 text-amber-900 border-amber-300',
-  unverified: 'bg-slate-200 text-slate-800 border-slate-300',
+  verified: 'border-good-line bg-good-bg text-good-ink',
+  complete: 'border-accent-line bg-accent-soft text-accent-soft-ink',
+  partial: 'border-warn-line bg-warn-bg text-warn-ink',
+  unverified: 'border-line-strong bg-surface-subtle text-ink-secondary',
 };
 
 export function StarRatingDisplay({ value }: { value: number }) {
@@ -48,7 +54,10 @@ export function StarRatingDisplay({ value }: { value: number }) {
   const hasHalf = value - fullStars >= 0.5;
 
   return (
-    <div className="flex items-center gap-2" aria-label={t('badges.healthStarAria', { value })}>
+    <div
+      className="flex flex-wrap items-center gap-2.5"
+      aria-label={t('badges.healthStarAria', { value })}
+    >
       <div className="flex items-center gap-1" aria-hidden="true">
         {[1, 2, 3, 4, 5].map((index) => {
           const filled = index <= fullStars;
@@ -56,18 +65,18 @@ export function StarRatingDisplay({ value }: { value: number }) {
           return (
             <Star
               key={index}
-              className={`h-6 w-6 ${
+              className={`h-5 w-5 ${
                 filled
-                  ? 'fill-amber-400 text-amber-500'
+                  ? 'fill-[#D99A1E] text-[#C4860E]'
                   : half
-                    ? 'fill-amber-200 text-amber-500'
-                    : 'fill-slate-200 text-slate-300'
+                    ? 'fill-[#EED394] text-[#C4860E]'
+                    : 'fill-surface-sunken text-line-strong'
               }`}
             />
           );
         })}
       </div>
-      <span dir="ltr" className="text-xl font-bold tracking-tight text-slate-900">
+      <span dir="ltr" className="lc-tabular text-2xl font-semibold tracking-tight text-ink">
         {value} / 5
       </span>
     </div>
@@ -76,17 +85,37 @@ export function StarRatingDisplay({ value }: { value: number }) {
 
 export function NutriGradeBadge({ grade, points }: { grade: NutriGrade; points: number }) {
   const { t } = useTranslation();
+  const activeStyle = GRADE_VARS[grade];
+
   return (
-    <div className="flex items-center gap-2.5">
-      <span
+    <div className="flex flex-col gap-1.5">
+      <div
+        role="img"
         aria-label={t('badges.nutriGradeAria', { grade })}
-        className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl border text-2xl font-extrabold shadow-xs ${GRADE_BG[grade]}`}
+        className="inline-flex items-center gap-0.5 rounded-xl border border-line bg-surface p-1"
       >
-        {grade}
-      </span>
-      <div className="text-xs leading-snug text-slate-600">
-        <p className="font-semibold text-slate-900">{t('badges.nutriScoreLabel', { grade })}</p>
-        <p>{t('badges.pointsCount', { points })}</p>
+        {ALL_GRADES.map((letter) => {
+          const isActive = letter === grade;
+          return (
+            <span
+              key={letter}
+              aria-hidden="true"
+              style={
+                isActive ? { backgroundColor: activeStyle.bg, color: activeStyle.ink } : undefined
+              }
+              className={`inline-flex items-center justify-center rounded-lg font-semibold transition ${
+                isActive ? 'h-9 w-9 text-base shadow-xs' : 'h-7 w-6 text-xs text-ink-muted'
+              }`}
+            >
+              {letter}
+            </span>
+          );
+        })}
+      </div>
+      <div className="flex items-center gap-1.5 text-xs text-ink-muted">
+        <span className="font-semibold text-ink">{t('badges.nutriScoreLabel', { grade })}</span>
+        <span aria-hidden="true">·</span>
+        <span className="lc-tabular">{t('badges.pointsCount', { points })}</span>
       </div>
     </div>
   );
@@ -96,7 +125,7 @@ export function DataQualityBadge({ quality }: { quality: DataQuality }) {
   const { t } = useTranslation();
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${DATA_QUALITY_STYLE[quality]}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-tight ${DATA_QUALITY_STYLE[quality]}`}
     >
       <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
       {t(`badges.quality.${quality}`)}
@@ -131,20 +160,21 @@ export function TrafficLightGrid({
         const meta = TRAFFIC_STYLES[entry.level];
         const Icon = meta.Icon;
         return (
-          <div key={key} className={`rounded-2xl border p-3 ${meta.container}`}>
-            <div className="flex items-center justify-between gap-1">
-              <span className="text-xs font-semibold">{name}</span>
+          <div key={key} className={`rounded-2xl border p-3.5 ${meta.container}`}>
+            <div className="flex flex-col items-start gap-1.5">
+              <span className="text-xs font-medium">{name}</span>
               <span
-                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold uppercase ${meta.badge}`}
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${meta.pill}`}
               >
-                <Icon className="h-3 w-3" aria-hidden="true" />
+                <Icon className="h-2.5 w-2.5" aria-hidden="true" />
                 {t(`badges.levels.${entry.level}`)}
               </span>
             </div>
-            <p dir="ltr" className="mt-2 text-lg font-bold tracking-tight">
-              {entry.value.toFixed(1)} g
+            <p dir="ltr" className="lc-tabular mt-2.5 text-xl font-semibold tracking-tight">
+              {entry.value.toFixed(1)}
+              <span className="ml-0.5 text-xs font-medium">g</span>
             </p>
-            <p className="text-[11px] opacity-80">
+            <p className="lc-tabular mt-0.5 text-[11px] font-medium">
               {t('badges.per100')}
               {typeof entry.pctDaily === 'number' ? ` · ${entry.pctDaily}% RDA` : ''}
             </p>

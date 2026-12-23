@@ -234,17 +234,17 @@ export function ProfilePage() {
   return (
     <div className="space-y-5">
       <div className="flex items-start justify-between gap-2">
-        <div>
-          <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900">
-            <HeartPulse className="h-6 w-6 text-teal-700" aria-hidden="true" />
+        <div className="space-y-1">
+          <h1 className="flex items-center gap-2 text-[26px] font-semibold text-ink sm:text-[28px]">
+            <HeartPulse className="h-6 w-6 text-accent" aria-hidden="true" />
             {t('profile.title')}
           </h1>
-          <p className="mt-1 text-sm text-slate-600">{t('profile.subtitle')}</p>
+          <p className="text-sm text-ink-secondary">{t('profile.subtitle')}</p>
         </div>
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+          className="lc-btn-secondary inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           {t('common.reset')}
@@ -252,60 +252,59 @@ export function ProfilePage() {
       </div>
 
       {/* Account & Privacy Mode */}
-      <section
-        aria-label="Account and sync settings"
-        className="space-y-3 rounded-3xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5"
-      >
+      <section aria-label="Account and sync settings" className="lc-card space-y-3 p-4 sm:p-5">
         {session ? (
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <UserCheck className="h-5 w-5 text-teal-700" aria-hidden="true" />
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft text-accent-soft-ink">
+                  <UserCheck className="h-4 w-4" aria-hidden="true" />
+                </span>
                 <div>
-                  <p className="text-sm font-bold text-slate-900">
+                  <p className="text-sm font-semibold text-ink">
                     {t('profile.signedInAs', {
                       provider: session.provider === 'google' ? 'Google' : 'Magic Link',
                     })}
                   </p>
-                  <p className="text-xs text-slate-600">{session.email ?? session.id}</p>
+                  <p className="text-xs text-ink-muted">{session.email ?? session.id}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => void handleSignOut()}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                className="lc-btn-secondary inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                 {t('profile.signOut')}
               </button>
             </div>
 
-            <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-teal-200 bg-teal-50/60 p-3 text-xs text-teal-950">
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-accent-line bg-accent-soft p-3.5 text-xs text-accent-soft-ink">
               <input
                 type="checkbox"
                 checked={Boolean(profile.localOnly)}
                 onChange={toggleLocalOnly}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-teal-700 accent-teal-700"
+                className="mt-0.5 h-4 w-4 accent-[var(--accent)]"
               />
               <div>
-                <p className="font-bold">{t('profile.localOnlyTitle')}</p>
-                <p className="mt-0.5 text-teal-900">{t('profile.localOnlyBody')}</p>
+                <p className="font-semibold">{t('profile.localOnlyTitle')}</p>
+                <p className="mt-0.5 opacity-85">{t('profile.localOnlyBody')}</p>
               </div>
             </label>
           </div>
         ) : (
           <div className="space-y-3">
-            <div className="flex items-start gap-2.5 rounded-2xl border border-teal-200 bg-teal-50/80 p-3.5 text-xs text-teal-950">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" />
+            <div className="flex items-start gap-2.5 rounded-2xl border border-accent-line bg-accent-soft p-3.5 text-xs text-accent-soft-ink">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <div>
                 <p className="font-semibold">{t('profile.guestTitle')}</p>
-                <p className="mt-0.5 text-teal-900">{t('profile.guestSubtitle')}</p>
+                <p className="mt-0.5 opacity-85">{t('profile.guestSubtitle')}</p>
               </div>
             </div>
 
-            <div className="space-y-2.5 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5">
-              <p className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                <Cloud className="h-4 w-4 text-teal-700" aria-hidden="true" />
+            <div className="lc-card-subtle space-y-3 p-4">
+              <p className="flex items-center gap-1.5 text-xs font-semibold text-ink">
+                <Cloud className="h-4 w-4 text-accent" aria-hidden="true" />
                 {t('profile.cloudSignInHeading')}
               </p>
 
@@ -316,12 +315,12 @@ export function ProfilePage() {
                   onChange={(e) => setMagicEmail(e.target.value)}
                   placeholder={t('profile.emailPlaceholder')}
                   aria-label="Email for magic link sign-in"
-                  className="min-h-10 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                  className="lc-input min-h-11 flex-1 rounded-full px-4 text-sm"
                 />
                 <button
                   type="submit"
                   disabled={authBusy}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-teal-700 px-3.5 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-60"
+                  className="lc-btn-primary inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-xs font-semibold disabled:opacity-60"
                 >
                   <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                   {t('profile.magicLinkButton')}
@@ -333,13 +332,13 @@ export function ProfilePage() {
                   type="button"
                   disabled={authBusy}
                   onClick={() => void handleGoogleSignIn()}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-800 hover:bg-slate-100 disabled:opacity-60"
+                  className="lc-btn-secondary inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-xs font-semibold disabled:opacity-60"
                 >
-                  <LogIn className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+                  <LogIn className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   {t('profile.googleButton')}
                 </button>
                 {!supabaseEnabled && (
-                  <span className="text-[11px] text-slate-500">{t('profile.authEnvHint')}</span>
+                  <span className="text-[11px] text-ink-muted">{t('profile.authEnvHint')}</span>
                 )}
               </div>
             </div>
@@ -349,10 +348,10 @@ export function ProfilePage() {
         {authFeedback && (
           <p
             role="status"
-            className={`rounded-xl px-3 py-2 text-xs font-medium ${
+            className={`rounded-xl border px-3 py-2 text-xs font-medium ${
               authFeedback.kind === 'error'
-                ? 'border border-amber-200 bg-amber-50 text-amber-950'
-                : 'border border-emerald-200 bg-emerald-50 text-emerald-950'
+                ? 'border-warn-line bg-warn-bg text-warn-ink'
+                : 'border-good-line bg-good-bg text-good-ink'
             }`}
           >
             {authFeedback.message}
@@ -363,15 +362,15 @@ export function ProfilePage() {
       {savedNotice && (
         <p
           role="status"
-          className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900"
+          className="inline-flex items-center gap-1.5 rounded-full border border-good-line bg-good-bg px-3.5 py-1.5 text-xs font-semibold text-good-ink"
         >
           <Check className="h-3.5 w-3.5" aria-hidden="true" />
           {savedNotice}
         </p>
       )}
 
-      <section className="space-y-2.5 rounded-3xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
-        <h2 className="text-base font-bold text-slate-900">{t('profile.goalsHeading')}</h2>
+      <section className="lc-card space-y-3 p-4 sm:p-5">
+        <h2 className="text-base font-semibold text-ink">{t('profile.goalsHeading')}</h2>
         <div className="space-y-2">
           {CONDITION_METADATA.map((item) => {
             const active = profile.conditions[item.key];
@@ -380,29 +379,29 @@ export function ProfilePage() {
                 <label
                   className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition ${
                     active
-                      ? 'border-teal-500 bg-teal-50/50'
-                      : 'border-slate-200 bg-white hover:bg-slate-50'
+                      ? 'border-accent-line bg-accent-soft'
+                      : 'border-line bg-surface hover:bg-surface-subtle'
                   }`}
                 >
                   <input
                     type="checkbox"
                     checked={active}
                     onChange={() => toggleCondition(item.key)}
-                    className="mt-0.5 h-5 w-5 rounded border-slate-300 text-teal-700 accent-teal-700"
+                    className="mt-0.5 h-5 w-5 accent-[var(--accent)]"
                   />
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-slate-900">
+                    <p className="text-sm font-semibold text-ink">
                       {t(`profile.conditions.${item.key}.label`)}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-600">
+                    <p className="mt-0.5 text-xs text-ink-secondary">
                       {t(`profile.conditions.${item.key}.description`)}
                     </p>
                   </div>
                 </label>
 
                 {item.key === 'children' && active && (
-                  <div className="ml-4 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2">
-                    <span className="text-xs font-semibold text-slate-700">
+                  <div className="lc-card-subtle ml-4 flex flex-wrap items-center gap-2 px-3.5 py-2.5">
+                    <span className="text-xs font-medium text-ink-secondary">
                       {t('profile.childAgeGroupLabel')}
                     </span>
                     {CHILD_AGE_BANDS.map((band) => {
@@ -413,10 +412,10 @@ export function ProfilePage() {
                           type="button"
                           aria-pressed={selected}
                           onClick={() => setChildAgeBand(band.value)}
-                          className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${
+                          className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
                             selected
-                              ? 'border-teal-700 bg-teal-700 text-white'
-                              : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+                              ? 'border-accent bg-accent text-accent-ink'
+                              : 'border-line-strong bg-surface text-ink-secondary hover:text-ink'
                           }`}
                         >
                           {t(`profile.childAge.${band.value}`)}
@@ -431,10 +430,10 @@ export function ProfilePage() {
         </div>
       </section>
 
-      <section className="space-y-3 rounded-3xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+      <section className="lc-card space-y-3 p-4 sm:p-5">
         <div>
-          <h2 className="text-base font-bold text-slate-900">{t('profile.allergiesHeading')}</h2>
-          <p className="text-xs text-slate-600">{t('profile.allergiesHint')}</p>
+          <h2 className="text-base font-semibold text-ink">{t('profile.allergiesHeading')}</h2>
+          <p className="text-xs text-ink-muted">{t('profile.allergiesHint')}</p>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -446,10 +445,10 @@ export function ProfilePage() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => toggleAllergy(allergen.id)}
-                className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition ${
+                className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition active:scale-[0.97] ${
                   selected
-                    ? 'border-teal-700 bg-teal-700 text-white'
-                    : 'border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100'
+                    ? 'border-accent bg-accent text-accent-ink'
+                    : 'border-line bg-surface-subtle text-ink-secondary hover:border-line-strong hover:text-ink'
                 }`}
               >
                 {selected && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -466,11 +465,11 @@ export function ProfilePage() {
             onChange={(e) => setCustomAllergy(e.target.value)}
             placeholder={t('profile.customAllergyPlaceholder')}
             aria-label={t('profile.customAllergyPlaceholder')}
-            className="min-h-11 flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 text-sm text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none"
+            className="lc-input min-h-11 flex-1 rounded-full px-4 text-sm"
           />
           <button
             type="submit"
-            className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-teal-700 px-4 text-xs font-semibold text-white hover:bg-teal-800"
+            className="lc-btn-primary inline-flex min-h-11 items-center gap-1 rounded-full px-4 text-xs font-semibold"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             {t('common.add')}
@@ -484,14 +483,14 @@ export function ProfilePage() {
               .map((custom) => (
                 <span
                   key={custom}
-                  className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-950"
+                  className="inline-flex items-center gap-1 rounded-full border border-info-line bg-info-bg px-3 py-1 text-xs font-semibold text-info-ink"
                 >
                   {custom}
                   <button
                     type="button"
                     aria-label={`Remove allergen ${custom}`}
                     onClick={() => toggleAllergy(custom)}
-                    className="rounded-full p-0.5 hover:bg-indigo-200"
+                    className="rounded-full p-0.5 hover:bg-surface/60"
                   >
                     <X className="h-3 w-3" aria-hidden="true" />
                   </button>
@@ -502,29 +501,26 @@ export function ProfilePage() {
       </section>
 
       {/* Data Export & Full Account Deletion */}
-      <section
-        aria-label={t('profile.dataRightsHeading')}
-        className="space-y-3 rounded-3xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5"
-      >
+      <section aria-label={t('profile.dataRightsHeading')} className="lc-card space-y-3 p-4 sm:p-5">
         <div>
-          <h2 className="text-base font-bold text-slate-900">{t('profile.dataRightsHeading')}</h2>
-          <p className="text-xs text-slate-600">{t('profile.dataRightsBody')}</p>
+          <h2 className="text-base font-semibold text-ink">{t('profile.dataRightsHeading')}</h2>
+          <p className="text-xs text-ink-muted">{t('profile.dataRightsBody')}</p>
         </div>
 
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => void handleExportData()}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-900 hover:bg-slate-50"
+            className="lc-btn-secondary inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-xs font-semibold"
           >
-            <Download className="h-4 w-4 text-teal-700" aria-hidden="true" />
+            <Download className="h-4 w-4 text-accent" aria-hidden="true" />
             {t('profile.exportButton')}
           </button>
 
           <button
             type="button"
             onClick={() => setConfirmDeleteOpen((v) => !v)}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-red-300 bg-red-50 px-4 text-xs font-semibold text-red-900 hover:bg-red-100"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-bad-line bg-bad-bg px-4 text-xs font-semibold text-bad-ink transition hover:opacity-90"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
             {session ? t('profile.deleteAccountButton') : t('profile.deleteLocalButton')}
@@ -532,15 +528,15 @@ export function ProfilePage() {
         </div>
 
         {exportNotice && (
-          <p role="status" className="text-xs font-medium text-emerald-900">
+          <p role="status" className="text-xs font-medium text-good-ink">
             {exportNotice}
           </p>
         )}
 
         {confirmDeleteOpen && (
-          <div className="space-y-2.5 rounded-2xl border border-red-300 bg-red-50/80 p-3.5 text-xs text-red-950">
+          <div className="space-y-2.5 rounded-2xl border border-bad-line bg-bad-bg p-4 text-xs text-bad-ink">
             <p className="flex items-start gap-2 font-semibold">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
                 {session
                   ? t('profile.confirmDeleteWarningAccount')
@@ -552,14 +548,14 @@ export function ProfilePage() {
                 type="button"
                 disabled={deleteBusy}
                 onClick={() => void handleConfirmDelete()}
-                className="inline-flex min-h-10 items-center rounded-xl bg-red-700 px-3.5 text-xs font-semibold text-white hover:bg-red-800 disabled:opacity-60"
+                className="inline-flex min-h-10 items-center rounded-full bg-bad-solid px-4 text-xs font-semibold text-bad-solid-ink transition hover:opacity-90 disabled:opacity-60"
               >
                 {deleteBusy ? t('profile.deleting') : t('profile.confirmDeleteButton')}
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmDeleteOpen(false)}
-                className="inline-flex min-h-10 items-center rounded-xl border border-red-200 bg-white px-3.5 text-xs font-semibold text-slate-700"
+                className="lc-btn-secondary inline-flex min-h-10 items-center rounded-full px-4 text-xs font-semibold"
               >
                 {t('common.cancel')}
               </button>
@@ -568,7 +564,7 @@ export function ProfilePage() {
         )}
 
         {deleteNotice && (
-          <p role="status" className="text-xs font-semibold text-slate-800">
+          <p role="status" className="text-xs font-semibold text-ink">
             {deleteNotice}
           </p>
         )}

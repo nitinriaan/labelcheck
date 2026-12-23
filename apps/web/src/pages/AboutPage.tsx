@@ -59,84 +59,90 @@ export function AboutPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900">
-          <BookOpen className="h-6 w-6 text-teal-700" aria-hidden="true" />
+      <div className="space-y-1">
+        <h1 className="flex items-center gap-2 text-[26px] font-semibold text-ink sm:text-[28px]">
+          <BookOpen className="h-6 w-6 text-accent" aria-hidden="true" />
           {t('about.title')}
         </h1>
-        <p className="mt-1 text-sm text-slate-600">{t('about.subtitle')}</p>
+        <p className="text-sm text-ink-secondary">{t('about.subtitle')}</p>
       </div>
 
-      <section className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs">
+      <section className="lc-card space-y-3 p-5">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
-            <Database className="h-4 w-4 text-teal-700" aria-hidden="true" />
+          <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
+            <Database className="h-4 w-4 text-accent" aria-hidden="true" />
             {t('about.sourcesHeading')}
           </h2>
-          <Link to="/how-we-score" className="text-xs font-semibold text-teal-800 hover:underline">
+          <Link
+            to="/how-we-score"
+            className="text-xs font-semibold text-accent-soft-ink hover:underline"
+          >
             {t('about.howWeScoreLink')}
           </Link>
         </div>
 
-        <ul className="space-y-2.5 text-xs">
+        <ul className="space-y-2 text-xs">
           {PRIMARY_SOURCES.map((src) => (
-            <li key={src.name} className="rounded-2xl border border-slate-100 bg-slate-50 p-3">
+            <li key={src.name} className="lc-card-subtle p-3.5">
               <a
                 href={src.url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 font-bold text-teal-800 underline"
+                className="inline-flex items-center gap-1 font-semibold text-accent-soft-ink underline underline-offset-2"
               >
                 {src.name}
                 <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
               </a>
-              <p className="mt-1 text-slate-700">{src.note}</p>
+              <p className="mt-1 leading-relaxed text-ink-secondary">{src.note}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="space-y-2 rounded-3xl border border-slate-200 bg-white p-5 text-sm shadow-xs">
-        <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
-          <Scale className="h-4 w-4 text-teal-700" aria-hidden="true" />
+      <section className="lc-card space-y-2 p-5 text-sm">
+        <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
+          <Scale className="h-4 w-4 text-accent" aria-hidden="true" />
           {t('about.independenceHeading')}
         </h2>
-        <p className="text-xs leading-relaxed text-slate-700">{t('about.independenceBody')}</p>
+        <p className="text-xs leading-relaxed text-ink-secondary">{t('about.independenceBody')}</p>
       </section>
 
-      <section className="space-y-2 rounded-3xl border border-slate-200 bg-white p-5 text-sm shadow-xs">
-        <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
-          <Lock className="h-4 w-4 text-teal-700" aria-hidden="true" />
+      <section className="lc-card space-y-2 p-5 text-sm">
+        <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
+          <Lock className="h-4 w-4 text-accent" aria-hidden="true" />
           {t('about.privacyHeading')}
         </h2>
-        <p className="text-xs leading-relaxed text-slate-700">{t('about.privacyBody')}</p>
-        <Link to="/legal" className="inline-block text-xs font-semibold text-teal-800 underline">
+        <p className="text-xs leading-relaxed text-ink-secondary">{t('about.privacyBody')}</p>
+        <Link
+          to="/legal"
+          className="inline-block text-xs font-semibold text-accent-soft-ink underline underline-offset-4"
+        >
           {t('about.legalLink')}
         </Link>
       </section>
 
       {ocrStats && (
-        <section className="space-y-2 rounded-3xl border border-slate-200 bg-white p-5 text-xs shadow-xs">
-          <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
-            <Cpu className="h-4 w-4 text-teal-700" aria-hidden="true" />
+        <section className="lc-card space-y-2 p-5 text-xs">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
+            <Cpu className="h-4 w-4 text-accent" aria-hidden="true" />
             {t('about.ocrStatsHeading', { month: ocrStats.budgetStatus.monthKey })}
           </h2>
-          <p className="text-slate-600">
+          <p className="lc-tabular text-ink-secondary">
             Monthly spend:{' '}
-            <strong>
+            <strong className="text-ink">
               ${ocrStats.budgetStatus.spentUsd.toFixed(4)} / $
               {ocrStats.budgetStatus.capUsd.toFixed(2)}
             </strong>{' '}
-            · Cache hits: <strong>{ocrStats.cacheHits}</strong> · Vision scans:{' '}
-            <strong>{ocrStats.visionScans}</strong> · Free Tesseract fallbacks:{' '}
-            <strong>{ocrStats.fallbackScans}</strong>
+            · Cache hits: <strong className="text-ink">{ocrStats.cacheHits}</strong> · Vision scans:{' '}
+            <strong className="text-ink">{ocrStats.visionScans}</strong> · Free Tesseract fallbacks:{' '}
+            <strong className="text-ink">{ocrStats.fallbackScans}</strong>
           </p>
         </section>
       )}
 
-      <section className="space-y-2 rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
-        <h2 className="flex items-center gap-2 text-base font-bold">
-          <ShieldAlert className="h-4 w-4 text-amber-800" aria-hidden="true" />
+      <section className="space-y-2 rounded-3xl border border-warn-line bg-warn-bg p-5 text-sm text-warn-ink">
+        <h2 className="flex items-center gap-2 text-base font-semibold">
+          <ShieldAlert className="h-4 w-4" aria-hidden="true" />
           Educational disclaimer
         </h2>
         <p className="text-xs leading-relaxed">
