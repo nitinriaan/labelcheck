@@ -236,9 +236,9 @@ export function ProfilePage() {
     <div className="space-y-5">
       <div className="flex items-start justify-between gap-2">
         <div className="space-y-1">
-          <h1 className="flex items-center gap-2 text-[26px] font-semibold text-ink sm:text-[28px]">
-            <HeartPulse className="h-6 w-6 text-accent" aria-hidden="true" />
-            {t('profile.title')}
+          <h1 className="flex items-start gap-2 text-[26px] font-semibold leading-tight text-ink sm:text-[28px]">
+            <HeartPulse className="mt-1 h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
+            <span>{t('profile.title')}</span>
           </h1>
           <p className="text-sm text-ink-secondary">{t('profile.subtitle')}</p>
         </div>
@@ -309,22 +309,25 @@ export function ProfilePage() {
                 {t('profile.cloudSignInHeading')}
               </p>
 
-              <form onSubmit={(e) => void handleMagicLinkSubmit(e)} className="flex gap-2">
+              <form
+                onSubmit={(e) => void handleMagicLinkSubmit(e)}
+                className="flex flex-col gap-2.5 sm:flex-row sm:items-center"
+              >
                 <input
                   type="email"
                   value={magicEmail}
                   onChange={(e) => setMagicEmail(e.target.value)}
                   placeholder={t('profile.emailPlaceholder')}
                   aria-label="Email for magic link sign-in"
-                  className="lc-input min-h-11 flex-1 rounded-full px-4 text-sm"
+                  className="lc-input min-h-11 w-full min-w-0 flex-1 rounded-full px-4 text-sm"
                 />
                 <button
                   type="submit"
                   disabled={authBusy}
-                  className="lc-btn-primary inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-xs font-semibold disabled:opacity-60"
+                  className="lc-btn-primary inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-semibold disabled:opacity-60 sm:w-auto sm:text-xs"
                 >
-                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                  {t('profile.magicLinkButton')}
+                  <Mail className="h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                  <span>{t('profile.magicLinkButton')}</span>
                 </button>
               </form>
 
@@ -472,14 +475,14 @@ export function ProfilePage() {
             onChange={(e) => setCustomAllergy(e.target.value)}
             placeholder={t('profile.customAllergyPlaceholder')}
             aria-label={t('profile.customAllergyPlaceholder')}
-            className="lc-input min-h-11 flex-1 rounded-full px-4 text-sm"
+            className="lc-input min-h-11 min-w-0 flex-1 rounded-full px-4 text-sm"
           />
           <button
             type="submit"
-            className="lc-btn-primary inline-flex min-h-11 items-center gap-1 rounded-full px-4 text-xs font-semibold"
+            className="lc-btn-primary inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-4 text-xs font-semibold"
           >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            {t('common.add')}
+            <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{t('common.add')}</span>
           </button>
         </form>
 
