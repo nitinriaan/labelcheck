@@ -133,12 +133,38 @@ export function DataQualityBadge({ quality }: { quality: DataQuality }) {
   );
 }
 
+export function GradePill({ grade }: { grade: string | null | undefined }) {
+  if (grade !== 'A' && grade !== 'B' && grade !== 'C' && grade !== 'D' && grade !== 'E') {
+    return null;
+  }
+  const style = GRADE_VARS[grade];
+  return (
+    <span
+      style={{ backgroundColor: style.bg, color: style.ink }}
+      aria-label={`Nutri-Score ${grade}`}
+      className="lc-tabular inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold shadow-xs"
+    >
+      {grade}
+    </span>
+  );
+}
+
 export function TrafficLightGrid({
   trafficLights,
+  basis = 'per100',
+  servingSizeG = null,
+  isBeverage = false,
 }: {
   trafficLights: ScoreResult['trafficLights'];
+  basis?: 'per100' | 'perServing';
+  servingSizeG?: number | null;
+  isBeverage?: boolean;
 }) {
   const { t } = useTranslation();
+  const unit = isBeverage ? 'ml' : 'g';
+  const showServing =
+    basis === 'perServing' && typeof servingSizeG === 'number' && servingSizeG > 0;
+  const factor = showServing ? servingSizeG / 100 : 1;
   const rows: Array<{
     key: 'fat' | 'saturatedFat' | 'sugars' | 'salt';
     name: string;
@@ -159,6 +185,10 @@ export function TrafficLightGrid({
       {rows.map(({ key, name, entry }) => {
         const meta = TRAFFIC_STYLES[entry.level];
         const Icon = meta.Icon;
+        const displayValue = entry.value * factor;
+        const displayPct =
+          typeof entry.pctDaily === 'number' ? Math.round(entry.pctDaily * factor) : null;
+        const sugarTsp = key === 'sugars' && displayValue >= 2 ? displayValue / 4 : null;
         return (
           <div key={key} className={`rounded-2xl border p-3.5 ${meta.container}`}>
             <div className="flex flex-col items-start gap-1.5">
@@ -171,12 +201,22 @@ export function TrafficLightGrid({
               </span>
             </div>
             <p dir="ltr" className="lc-tabular mt-2.5 text-xl font-semibold tracking-tight">
-              {entry.value.toFixed(1)}
+              {displayValue.toFixed(1)}
               <span className="ml-0.5 text-xs font-medium">g</span>
             </p>
+            {sugarTsp !== null && (
+              <p
+                title={t('product.sugarTspBasis')}
+                className="lc-tabular mt-0.5 text-[11px] font-semibold"
+              >
+                {t('product.sugarTsp', { tsp: sugarTsp.toFixed(1) })}
+              </p>
+            )}
             <p className="lc-tabular mt-0.5 text-[11px] font-medium">
-              {t('badges.per100')}
-              {typeof entry.pctDaily === 'number' ? ` · ${entry.pctDaily}% RDA` : ''}
+              {showServing
+                ? t('badges.perServingShort', { size: servingSizeG, unit })
+                : t('badges.per100')}
+              {displayPct !== null ? ` · ${displayPct}% RDA` : ''}
             </p>
           </div>
         );

@@ -15,6 +15,8 @@ import {
   type AlternativesResponse,
   type OcrResponse,
   type ProductRecord,
+  type ProductSearchItem,
+  type ProductSearchResponse,
   type ScanHistoryListResponse,
   type UserProfilePayload,
 } from '@truelabel/schemas';
@@ -284,6 +286,73 @@ export function createApiHandler(deps: ApiDependencies): (request: Request) => P
     const res = await (async (): Promise<Response> => {
       if (request.method === 'GET' && pathname === `${prefix}/health`) {
         return jsonResponse({ ok: true, version: API_VERSION });
+      }
+
+      // GET /api/v1/search?q=<query>&limit=<1..20>
+      if (request.method === 'GET' && pathname === `${prefix}/search`) {
+        const query = (url.searchParams.get('q') ?? '').trim();
+        const rawLimit = Number(url.searchParams.get('limit') ?? '10');
+        const limit = Number.isFinite(rawLimit)
+          ? Math.max(1, Math.min(20, Math.floor(rawLimit)))
+          : 10;
+
+        if (query.length < 2) {
+          const empty: ProductSearchResponse = { query, results: [], source: 'local' };
+          return jsonResponse(empty, 200);
+        }
+
+        const localHits = await deps.repository.searchProducts({ query, limit });
+        const byBarcode = new Map<string, ProductSearchItem>();
+
+        for (const item of localHits) {
+          let stars = item.stars ?? null;
+          let grade = item.grade ?? null;
+          if (stars === null || grade === null) {
+            const evaluated = evaluateProduct(item.record, loadedKb, true);
+            stars = evaluated.response.score.stars.adjusted;
+            grade = evaluated.response.score.nutriScore.grade;
+          }
+          byBarcode.set(item.record.barcode, {
+            barcode: item.record.barcode,
+            name: item.record.name ?? `Product ${item.record.barcode}`,
+            brand: item.record.brand,
+            category: item.record.category,
+            stars,
+            grade,
+            source: item.record.source,
+            dataQuality: item.record.dataQuality,
+          });
+        }
+
+        let usedOff = false;
+        if (byBarcode.size < limit && typeof deps.offClient.searchProducts === 'function') {
+          const offResult = await deps.offClient.searchProducts(query, limit);
+          for (const record of offResult.products) {
+            if (byBarcode.size >= limit) break;
+            if (byBarcode.has(record.barcode)) continue;
+            const evaluated = evaluateProduct(record, loadedKb, false);
+            usedOff = true;
+            byBarcode.set(record.barcode, {
+              barcode: record.barcode,
+              name: record.name ?? `Product ${record.barcode}`,
+              brand: record.brand,
+              category: record.category,
+              stars: evaluated.response.score.stars.adjusted,
+              grade: evaluated.response.score.nutriScore.grade,
+              source: record.source,
+              dataQuality: record.dataQuality,
+            });
+          }
+        }
+
+        const source: ProductSearchResponse['source'] =
+          usedOff && localHits.length > 0 ? 'mixed' : usedOff ? 'openfoodfacts' : 'local';
+        const payload: ProductSearchResponse = {
+          query,
+          results: Array.from(byBarcode.values()).slice(0, limit),
+          source,
+        };
+        return jsonResponse(payload, 200);
       }
 
       // GET /api/v1/product/:barcode

@@ -35,6 +35,7 @@ export interface StoredProductEntry {
 export interface DataRepository {
   getProduct(barcode: string): Promise<StoredProductEntry | null>;
   upsertProduct(entry: StoredProductEntry): Promise<void>;
+  searchProducts(params: { query: string; limit: number }): Promise<StoredProductEntry[]>;
   findAlternatives(params: {
     category: string | null;
     excludeBarcode: string;
@@ -75,6 +76,22 @@ export class InMemoryDataRepository implements DataRepository {
 
   async upsertProduct(entry: StoredProductEntry): Promise<void> {
     this.products.set(entry.record.barcode, entry);
+  }
+
+  async searchProducts(params: { query: string; limit: number }): Promise<StoredProductEntry[]> {
+    const q = params.query.trim().toLowerCase();
+    if (!q) return [];
+
+    return Array.from(this.products.values())
+      .filter((item) => {
+        const name = item.record.name?.toLowerCase() ?? '';
+        const brand = item.record.brand?.toLowerCase() ?? '';
+        const category = item.record.category?.toLowerCase() ?? '';
+        const barcode = item.record.barcode.toLowerCase();
+        return name.includes(q) || brand.includes(q) || category.includes(q) || barcode.includes(q);
+      })
+      .sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
+      .slice(0, params.limit);
   }
 
   async findAlternatives(params: {
@@ -305,6 +322,26 @@ export class SupabaseDataRepository implements DataRepository {
     if (error) {
       throw new Error(`Supabase upsertProduct failed: ${error.message}`);
     }
+  }
+
+  async searchProducts(params: { query: string; limit: number }): Promise<StoredProductEntry[]> {
+    // Strip PostgREST filter control characters to keep `.or(...)` safe.
+    const cleaned = params.query.replace(/[%,()\\]/g, ' ').trim();
+    if (!cleaned) return [];
+    const pattern = `%${cleaned}%`;
+
+    const { data, error } = await this.client
+      .from('products')
+      .select('*')
+      .or(`name.ilike.${pattern},brand.ilike.${pattern},category.ilike.${pattern}`)
+      .order('stars', { ascending: false, nullsFirst: false })
+      .limit(params.limit);
+
+    if (error) {
+      throw new Error(`Supabase searchProducts failed: ${error.message}`);
+    }
+
+    return ((data ?? []) as SupabaseProductRow[]).map(rowToStoredEntry);
   }
 
   async findAlternatives(params: {

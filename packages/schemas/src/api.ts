@@ -138,3 +138,22 @@ export const AlternativesResponseSchema = z.object({
   alternatives: z.array(AlternativeItemSchema),
 });
 export type AlternativesResponse = z.infer<typeof AlternativesResponseSchema>;
+
+export const ProductSearchItemSchema = z.object({
+  barcode: z.string().min(1),
+  name: z.string().min(1),
+  brand: z.string().nullable(),
+  category: z.string().nullable(),
+  stars: z.number().nullable(),
+  grade: NutriGradeSchema.nullable(),
+  source: ProductSourceSchema,
+  dataQuality: DataQualitySchema,
+});
+export type ProductSearchItem = z.infer<typeof ProductSearchItemSchema>;
+
+export const ProductSearchResponseSchema = z.object({
+  query: z.string(),
+  results: z.array(ProductSearchItemSchema),
+  source: z.enum(['local', 'openfoodfacts', 'mixed']),
+});
+export type ProductSearchResponse = z.infer<typeof ProductSearchResponseSchema>;

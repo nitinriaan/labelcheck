@@ -9,6 +9,7 @@ Items listed here **must be verified against authoritative primary sources** bef
 - [x] **ICMR-NIN / FSSAI Daily Reference Intakes (India):** Verified FSSAI Labelling & Display Regulations 2020 2,000 kcal adult reference values (`67 g` fat, `22 g` sat fat, `50 g` added sugar, `2,000 mg` sodium / `5 g` salt).
 - [ ] **Post-MVP Nutri-Score 2023/2024 update:** Evaluate migrating from the 2017 algorithm to the updated 2023/2024 Nutri-Score rules (stricter dairy/beverage/sweetener rules, 15-pt salt scale) once Open Food Facts & fixture benchmarks are aligned.
 - [ ] **Exact product-pack verification for Indian fixtures:** The 20+ Phase 1 product fixtures in `data/fixtures/indian-products.json` represent realistic nutrition panels from common Indian packaged food categories; verify barcode-exact labels against Open Food Facts / physical packs during Phase 4 ingestion (`TODO: verify exact pack barcode & batch values against physical pack / OFF`).
+- [ ] **Top 100–200 verified Indian FMCG SKU curation (P1 #8):** Live `GET /api/v1/search` now searches both local catalog and Open Food Facts India without inventing nutrition values; batch-curate physical-pack verified SKUs and category-matched healthier alternatives (`biscuits`, `savory snacks`, `beverages`, `breakfast cereals`, `dairy`, `instant noodles`) over time.
 
 ## Phase 2 (Ingredients & Additives KB)
 

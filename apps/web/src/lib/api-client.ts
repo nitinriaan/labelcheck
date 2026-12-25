@@ -1,8 +1,29 @@
 import type {
   AlternativesResponse,
+  ProductSearchResponse,
   ReportCorrectionRequest,
   ReportCorrectionResponse,
 } from '@truelabel/schemas';
+
+export async function searchProducts(
+  query: string,
+  limit = 8,
+  fetchImpl: typeof fetch = globalThis.fetch.bind(globalThis),
+): Promise<ProductSearchResponse | null> {
+  const cleaned = query.trim();
+  if (cleaned.length < 2) return null;
+  try {
+    const res = await fetchImpl(
+      `/api/v1/search?q=${encodeURIComponent(cleaned)}&limit=${encodeURIComponent(String(limit))}`,
+      { headers: { accept: 'application/json' } },
+    );
+    if (!res.ok) return null;
+    const json = (await res.json()) as Partial<ProductSearchResponse> | null;
+    return json && Array.isArray(json.results) ? (json as ProductSearchResponse) : null;
+  } catch {
+    return null;
+  }
+}
 
 export async function fetchAlternatives(
   barcode: string,

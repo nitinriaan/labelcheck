@@ -3,6 +3,7 @@ import {
   AlternativesResponseSchema,
   ApiErrorSchema,
   ProductApiResponseSchema,
+  ProductSearchResponseSchema,
   ReportCorrectionResponseSchema,
 } from '@truelabel/schemas';
 import {
@@ -247,6 +248,52 @@ describe('Phase 4 API integration tests (mocked Open Food Facts)', () => {
     expect(body.alternatives.length).toBeGreaterThanOrEqual(2);
     expect(body.alternatives[0]?.stars).toBeGreaterThan(1.0);
     expect(body.alternatives[0]?.starDiff).toBeGreaterThan(0);
+  });
+
+  it('GET /api/v1/search returns local matches and merges Open Food Facts results', async () => {
+    const seeded = buildSeedEntriesFromFixtures();
+    const repo = new InMemoryDataRepository(seeded);
+    const app = createApiHandler({
+      repository: repo,
+      offClient: new OpenFoodFactsClient({
+        fetchImpl: createMockOffFetch(
+          async () =>
+            new Response(
+              JSON.stringify({
+                products: [
+                  {
+                    code: '8909999000123',
+                    product_name: 'Masala Rolled Oats',
+                    brands: 'Test Brand',
+                    categories: 'breakfast cereals',
+                    nutriments: {
+                      'energy-kcal_100g': 380,
+                      fat_100g: 7,
+                      'saturated-fat_100g': 1.2,
+                      sugars_100g: 2,
+                      sodium_100g: 0.2,
+                      fiber_100g: 9,
+                      proteins_100g: 12,
+                    },
+                  },
+                ],
+              }),
+              { status: 200 },
+            ),
+        ),
+      }),
+    });
+
+    const shortRes = await app(new Request('https://truelabel.test/api/v1/search?q=a'));
+    expect(shortRes.status).toBe(200);
+    expect(ProductSearchResponseSchema.parse(await shortRes.json()).results).toHaveLength(0);
+
+    const searchRes = await app(new Request('https://truelabel.test/api/v1/search?q=oats&limit=5'));
+    expect(searchRes.status).toBe(200);
+    const body = ProductSearchResponseSchema.parse(await searchRes.json());
+    expect(body.source).toBe('mixed');
+    expect(body.results.some((r) => r.barcode === '8901000000001')).toBe(true);
+    expect(body.results.some((r) => r.barcode === '8909999000123')).toBe(true);
   });
 
   it('POST /api/v1/report validates and stores data correction reports', async () => {

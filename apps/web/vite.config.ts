@@ -36,6 +36,36 @@ function truelabelKbPlugin(): Plugin {
   };
 }
 
+function preloadInterFontPlugin(): Plugin {
+  return {
+    name: 'labelcheck-preload-inter',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        const bundle = ctx.bundle;
+        if (!bundle) return [];
+        const interLatin = Object.keys(bundle).find((key) =>
+          /^assets\/inter-latin-opsz-normal-.*\.woff2$/.test(key),
+        );
+        if (!interLatin) return [];
+        return [
+          {
+            tag: 'link',
+            attrs: {
+              rel: 'preload',
+              as: 'font',
+              type: 'font/woff2',
+              crossorigin: '',
+              href: `/${interLatin}`,
+            },
+            injectTo: 'head',
+          },
+        ];
+      },
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const fileEnv = loadEnv(mode, THIS_DIR, '');
   const pickEnv = (...keys: string[]): string => {
@@ -73,6 +103,7 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       truelabelKbPlugin(),
+      preloadInterFontPlugin(),
       truelabelApiPlugin(),
       VitePWA({
         registerType: 'autoUpdate',

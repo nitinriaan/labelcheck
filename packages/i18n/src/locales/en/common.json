@@ -38,7 +38,14 @@
     "trySamples": "Try Indian samples",
     "recentTitle": "Recent scans (available offline)",
     "viewAll": "View all",
-    "barcodeFallbackName": "Barcode {{barcode}}"
+    "barcodeFallbackName": "Barcode {{barcode}}",
+    "searchLabel": "Search by product or brand",
+    "searchPlaceholder": "e.g. oats, biscuit, butter, cola",
+    "searching": "Searching…",
+    "searchNoResults": "No matching products found for “{{query}}”.",
+    "searchSourceLocal": "Catalog",
+    "searchSourceOff": "Open Food Facts",
+    "searchSourceMixed": "Catalog + OFF"
   },
   "scanner": {
     "starting": "Starting camera…",
@@ -47,6 +54,7 @@
     "torchOn": "Torch on",
     "torchOff": "Torch off",
     "uploadBarcode": "Scan barcode photo",
+    "labelPhotoCta": "Label Photo",
     "uploadImageAria": "Upload barcode image file",
     "decodingImage": "Scanning photo…",
     "imageNotFound": "No readable barcode found in that image. Try clearer lighting or enter digits below.",
@@ -90,6 +98,7 @@
     "nutriScoreLabel": "Nutri-Score {{grade}}",
     "pointsCount": "{{points}} points",
     "per100": "per 100 g / ml",
+    "perServingShort": "per {{size}} {{unit}}",
     "perServe": "{{value}} g / serve ({{pct}}% RDA)",
     "levels": {
       "green": "Low",
@@ -149,7 +158,25 @@
     "alternativesLoading": "Checking healthier category matches…",
     "alternativesEmpty": "No higher-scoring products cataloged in this category yet.",
     "reportErrorButton": "Report a data error",
-    "attribution": "Source: {{source}} · {{credit}}"
+    "attribution": "Source: {{source}} · {{credit}}",
+    "negativePoints": "Negative (N)",
+    "positivePoints": "Positive (P)",
+    "netNutriScore": "Net Nutri-Score",
+    "per100Toggle": "Per 100 {{unit}}",
+    "perServingToggle": "Per serving ({{size}} {{unit}})",
+    "sugarTsp": "≈ {{tsp}} tsp sugar",
+    "sugarTspBasis": "1 tsp ≈ 4 g",
+    "servingBasisNote": "Traffic-light colors always reflect per-100 {{unit}} regulatory thresholds.",
+    "evidenceLabel": "Evidence: {{evidence}}",
+    "sourceDetailsLink": "Source details",
+    "ingredientsMissing": "Ingredient list missing in database for this barcode.",
+    "retryLookup": "Retry Lookup",
+    "tryAgain": "Try Again",
+    "packagedFoodFallback": "Packaged Food",
+    "productFallbackName": "Product {{barcode}}",
+    "invalidBarcodeDetail": "“{{barcode}}” is not an 8 to 14 digit EAN/UPC retail food barcode.",
+    "methodLink": "Method v{{version}} →",
+    "backToScanner": "Back to scanner"
   },
   "sheet": {
     "ingredientPos": "Ingredient #{{rank}}",

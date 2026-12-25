@@ -100,4 +100,54 @@ export class OpenFoodFactsClient {
       clearTimeout(timer);
     }
   }
+
+  async searchProducts(
+    query: string,
+    limit = 8,
+  ): Promise<{ products: ProductRecord[]; rateLimited?: boolean }> {
+    const cleaned = query.trim();
+    if (!cleaned) return { products: [] };
+    if (this.rateLimiter && !this.rateLimiter.tryConsume()) {
+      return { products: [], rateLimited: true };
+    }
+
+    const pageSize = Math.max(1, Math.min(20, limit));
+    const url =
+      `${this.baseUrl}/cgi/search.pl?search_terms=${encodeURIComponent(cleaned)}` +
+      `&search_simple=1&action=process&json=1&page_size=${pageSize}` +
+      `&countries_tags_en=india&fields=${OFF_FIELDS}`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+
+    try {
+      const response = await this.fetchImpl(url, {
+        headers: {
+          'User-Agent': this.userAgent,
+          Accept: 'application/json',
+        },
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        return { products: [] };
+      }
+
+      const json = (await response.json()) as {
+        products?: Array<OffProductPayload & { code?: string }>;
+      };
+      const items = Array.isArray(json.products) ? json.products : [];
+      const mapped: ProductRecord[] = [];
+      for (const raw of items) {
+        const code = typeof raw.code === 'string' ? raw.code.trim() : '';
+        if (!/^\d{8,14}$/.test(code)) continue;
+        mapped.push(mapOffProductToRecord(code, raw));
+        if (mapped.length >= pageSize) break;
+      }
+      return { products: mapped };
+    } catch {
+      return { products: [] };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
 }

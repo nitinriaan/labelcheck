@@ -165,6 +165,7 @@ export function ProductPage() {
   const [reportOpen, setReportOpen] = useState(false);
   const [showRawText, setShowRawText] = useState(false);
   const [showPassedClaims, setShowPassedClaims] = useState(false);
+  const [nutritionBasis, setNutritionBasis] = useState<'per100' | 'perServing'>('per100');
   const [reloadKey, setReloadKey] = useState(0);
 
   const profile = useMemo(() => loadUserProfile(), []);
@@ -256,15 +257,15 @@ export function ProductPage() {
           role="alert"
           className="space-y-3 rounded-3xl border border-bad-line bg-bad-bg p-5 text-bad-ink"
         >
-          <p className="font-semibold">Invalid barcode format</p>
+          <p className="font-semibold">{t('product.invalidBarcodeTitle')}</p>
           <p className="text-sm">
-            “{outcome.barcode}” is not an 8 to 14 digit EAN/UPC retail food barcode.
+            {t('product.invalidBarcodeDetail', { barcode: outcome.barcode })}
           </p>
           <Link
             to="/"
             className="inline-flex min-h-10 items-center rounded-full bg-bad-solid px-4 text-sm font-semibold text-bad-solid-ink"
           >
-            Back to scanner
+            {t('product.backToScanner')}
           </Link>
         </div>
       )}
@@ -305,10 +306,9 @@ export function ProductPage() {
           <div className="flex items-start gap-2.5">
             <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-ink-muted" aria-hidden="true" />
             <div>
-              <h1 className="text-base font-semibold">You are offline</h1>
+              <h1 className="text-base font-semibold">{t('product.offlineMissTitle')}</h1>
               <p className="mt-1 text-sm text-ink-secondary">
-                Barcode {outcome.barcode} is not saved in your offline cache yet. Reconnect to fetch
-                and score it.
+                {t('product.offlineMissBody', { barcode: outcome.barcode })}
               </p>
             </div>
           </div>
@@ -317,7 +317,7 @@ export function ProductPage() {
             onClick={() => setReloadKey((k) => k + 1)}
             className="lc-btn-primary inline-flex min-h-10 items-center rounded-full px-5 text-sm font-semibold"
           >
-            Retry Lookup
+            {t('product.retryLookup')}
           </button>
         </div>
       )}
@@ -330,7 +330,7 @@ export function ProductPage() {
           <div className="flex items-start gap-2.5">
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <div>
-              <h1 className="text-base font-semibold">Could not load product</h1>
+              <h1 className="text-base font-semibold">{t('product.errorTitle')}</h1>
               <p className="mt-1 text-sm">{outcome.message}</p>
             </div>
           </div>
@@ -339,7 +339,7 @@ export function ProductPage() {
             onClick={() => setReloadKey((k) => k + 1)}
             className="inline-flex min-h-10 items-center rounded-full bg-bad-solid px-5 text-sm font-semibold text-bad-solid-ink"
           >
-            Try Again
+            {t('product.tryAgain')}
           </button>
         </div>
       )}
@@ -361,11 +361,12 @@ export function ProductPage() {
             <div className="flex flex-wrap items-start justify-between gap-2.5">
               <div className="min-w-0">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-accent-soft-ink">
-                  {outcome.data.product.brand ?? 'Packaged Food'}
+                  {outcome.data.product.brand ?? t('product.packagedFoodFallback')}
                   {outcome.data.product.category ? ` · ${outcome.data.product.category}` : ''}
                 </p>
                 <h1 className="mt-1 text-[26px] font-semibold leading-tight text-ink sm:text-[30px]">
-                  {outcome.data.product.name ?? `Product ${outcome.data.product.barcode}`}
+                  {outcome.data.product.name ??
+                    t('product.productFallbackName', { barcode: outcome.data.product.barcode })}
                 </h1>
               </div>
               <DataQualityBadge quality={outcome.data.score.dataQuality} />
@@ -376,8 +377,7 @@ export function ProductPage() {
                 <StarRatingDisplay value={outcome.data.score.stars.adjusted} />
                 {outcome.data.score.stars.base !== outcome.data.score.stars.adjusted && (
                   <p className="lc-tabular mt-1 text-xs text-ink-muted">
-                    Base nutrition score: {outcome.data.score.stars.base}★ (adjusted for processing
-                    / additives)
+                    {t('product.baseStarNote', { base: outcome.data.score.stars.base })}
                   </p>
                 )}
               </div>
@@ -389,16 +389,69 @@ export function ProductPage() {
                 />
                 <div className="rounded-xl border border-line bg-surface px-3 py-2 text-xs">
                   <p className="lc-tabular font-semibold text-ink">
-                    NOVA Group {outcome.data.score.nova.group}
+                    {t('product.novaTitle', { group: outcome.data.score.nova.group })}
                   </p>
                   <p className="text-[11px] capitalize text-ink-muted">
-                    Source: {outcome.data.score.nova.source}
+                    {t('product.novaSource', { source: outcome.data.score.nova.source })}
                   </p>
                 </div>
               </div>
             </div>
 
-            <TrafficLightGrid trafficLights={outcome.data.score.trafficLights} />
+            {typeof outcome.data.product.servingSizeG === 'number' &&
+              outcome.data.product.servingSizeG > 0 && (
+                <div className="space-y-1.5">
+                  <div
+                    role="group"
+                    aria-label="Nutrition basis toggle"
+                    className="inline-flex rounded-full border border-line bg-surface-subtle p-0.5"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={nutritionBasis === 'per100'}
+                      onClick={() => setNutritionBasis('per100')}
+                      className={`lc-tabular min-h-9 rounded-full px-3.5 text-xs font-semibold transition ${
+                        nutritionBasis === 'per100'
+                          ? 'bg-surface text-ink shadow-[0_1px_2px_rgba(14,21,18,0.08)]'
+                          : 'text-ink-muted hover:text-ink'
+                      }`}
+                    >
+                      {t('product.per100Toggle', {
+                        unit: outcome.data.product.isBeverage ? 'ml' : 'g',
+                      })}
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={nutritionBasis === 'perServing'}
+                      onClick={() => setNutritionBasis('perServing')}
+                      className={`lc-tabular min-h-9 rounded-full px-3.5 text-xs font-semibold transition ${
+                        nutritionBasis === 'perServing'
+                          ? 'bg-surface text-ink shadow-[0_1px_2px_rgba(14,21,18,0.08)]'
+                          : 'text-ink-muted hover:text-ink'
+                      }`}
+                    >
+                      {t('product.perServingToggle', {
+                        size: outcome.data.product.servingSizeG,
+                        unit: outcome.data.product.isBeverage ? 'ml' : 'g',
+                      })}
+                    </button>
+                  </div>
+                  {nutritionBasis === 'perServing' && (
+                    <p className="text-[11px] text-ink-muted">
+                      {t('product.servingBasisNote', {
+                        unit: outcome.data.product.isBeverage ? 'ml' : 'g',
+                      })}
+                    </p>
+                  )}
+                </div>
+              )}
+
+            <TrafficLightGrid
+              trafficLights={outcome.data.score.trafficLights}
+              basis={nutritionBasis}
+              servingSizeG={outcome.data.product.servingSizeG}
+              isBeverage={outcome.data.product.isBeverage}
+            />
           </section>
 
           {/* Distinct "For you" personalized warnings */}
@@ -448,7 +501,7 @@ export function ProductPage() {
                     <p className="font-semibold">{w.title}</p>
                     <p className="mt-1 text-xs leading-relaxed opacity-95">{w.detail}</p>
                     <p className="mt-1.5 text-[11px] font-medium opacity-80">
-                      Evidence: {w.evidence}
+                      {t('product.evidenceLabel', { evidence: w.evidence })}
                     </p>
                     {w.disclaimer && (
                       <p className="mt-2 rounded-xl border border-line bg-surface/80 px-2.5 py-1.5 text-[11px] font-semibold text-ink">
@@ -469,25 +522,25 @@ export function ProductPage() {
                 to="/how-we-score"
                 className="lc-tabular text-xs font-semibold text-accent-soft-ink hover:underline"
               >
-                Method v{outcome.data.score.methodVersion} →
+                {t('product.methodLink', { version: outcome.data.score.methodVersion })}
               </Link>
             </div>
 
             <div className="lc-card-subtle grid grid-cols-3 gap-2 p-3.5 text-center text-xs">
               <div>
-                <p className="text-ink-muted">Negative (N)</p>
+                <p className="text-ink-muted">{t('product.negativePoints')}</p>
                 <p className="lc-tabular mt-0.5 text-lg font-semibold text-bad-ink">
                   +{outcome.data.score.nutriScore.negative}
                 </p>
               </div>
               <div className="border-x border-line">
-                <p className="text-ink-muted">Positive (P)</p>
+                <p className="text-ink-muted">{t('product.positivePoints')}</p>
                 <p className="lc-tabular mt-0.5 text-lg font-semibold text-good-ink">
                   −{outcome.data.score.nutriScore.positive}
                 </p>
               </div>
               <div>
-                <p className="text-ink-muted">Net Nutri-Score</p>
+                <p className="text-ink-muted">{t('product.netNutriScore')}</p>
                 <p className="lc-tabular mt-0.5 text-lg font-semibold text-ink">
                   {outcome.data.score.nutriScore.points} ({outcome.data.score.nutriScore.grade})
                 </p>
@@ -592,7 +645,9 @@ export function ProductPage() {
                     ) : (
                       <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
                     )}
-                    {outcome.data.claims.passedChecks.length} claim check(s) passed
+                    {t('product.passedClaimsCount', {
+                      count: outcome.data.claims.passedChecks.length,
+                    })}
                   </button>
                   {showPassedClaims && (
                     <ul className="mt-2 space-y-1.5 text-xs text-good-ink">
@@ -673,9 +728,7 @@ export function ProductPage() {
                 {outcome.data.product.ingredientsText}
               </p>
             ) : (
-              <p className="text-xs text-ink-muted">
-                Ingredient list missing in database for this barcode.
-              </p>
+              <p className="text-xs text-ink-muted">{t('product.ingredientsMissing')}</p>
             )}
           </section>
 
@@ -751,7 +804,8 @@ export function ProductPage() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-accent-soft-ink underline underline-offset-2"
               >
-                Source details <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                {t('product.sourceDetailsLink')}{' '}
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
             )}
             <p className="flex items-start gap-1.5 text-[11px] text-ink-muted">

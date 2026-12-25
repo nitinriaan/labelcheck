@@ -38,7 +38,14 @@
     "trySamples": "भारतीय नमूने आज़माएं",
     "recentTitle": "हाल के स्कैन (ऑफ़लाइन उपलब्ध)",
     "viewAll": "सभी देखें",
-    "barcodeFallbackName": "बारकोड {{barcode}}"
+    "barcodeFallbackName": "बारकोड {{barcode}}",
+    "searchLabel": "उत्पाद या ब्रांड के नाम से खोजें",
+    "searchPlaceholder": "जैसे ओट्स, बिस्कुट, बटर, कोला",
+    "searching": "खोजा जा रहा है…",
+    "searchNoResults": "“{{query}}” से मिलता कोई उत्पाद नहीं मिला।",
+    "searchSourceLocal": "कैटलॉग",
+    "searchSourceOff": "Open Food Facts",
+    "searchSourceMixed": "कैटलॉग + OFF"
   },
   "scanner": {
     "starting": "कैमरा शुरू हो रहा है…",
@@ -47,6 +54,7 @@
     "torchOn": "फ़्लैश चालू",
     "torchOff": "फ़्लैश बंद",
     "uploadBarcode": "बारकोड फ़ोटो अपलोड करें",
+    "labelPhotoCta": "लेबल फ़ोटो",
     "uploadImageAria": "बारकोड इमेज फ़ाइल अपलोड करें",
     "decodingImage": "फ़ोटो पढ़ी जा रही है…",
     "imageNotFound": "इस फ़ोटो में स्पष्ट बारकोड नहीं मिला। बेहतर रोशनी में प्रयास करें या नीचे अंक लिखें।",
@@ -90,6 +98,7 @@
     "nutriScoreLabel": "न्यूट्री-स्कोर {{grade}}",
     "pointsCount": "{{points}} अंक",
     "per100": "प्रति 100 ग्राम / मिली",
+    "perServingShort": "प्रति {{size}} {{unit}}",
     "perServe": "{{value}} ग्रा / सर्विंग ({{pct}}% RDA)",
     "levels": {
       "green": "कम",
@@ -149,7 +158,25 @@
     "alternativesLoading": "बेहतर विकल्प खोजे जा रहे हैं…",
     "alternativesEmpty": "इस श्रेणी में अभी कोई उच्च-स्कोर वाला विकल्प सूचीबद्ध नहीं है।",
     "reportErrorButton": "डेटा त्रुटि रिपोर्ट करें",
-    "attribution": "स्रोत: {{source}} · {{credit}}"
+    "attribution": "स्रोत: {{source}} · {{credit}}",
+    "negativePoints": "नकारात्मक (N)",
+    "positivePoints": "सकारात्मक (P)",
+    "netNutriScore": "कुल न्यूट्री-स्कोर",
+    "per100Toggle": "प्रति 100 {{unit}}",
+    "perServingToggle": "प्रति सर्विंग ({{size}} {{unit}})",
+    "sugarTsp": "≈ {{tsp}} चम्मच शक्कर",
+    "sugarTspBasis": "1 चम्मच ≈ 4 g",
+    "servingBasisNote": "ट्रैफ़िक-लाइट रंग हमेशा प्रति 100 {{unit}} नियामक मानकों पर आधारित हैं।",
+    "evidenceLabel": "प्रमाण: {{evidence}}",
+    "sourceDetailsLink": "स्रोत विवरण",
+    "ingredientsMissing": "इस बारकोड के लिए सामग्री सूची डेटाबेस में उपलब्ध नहीं है।",
+    "retryLookup": "पुनः खोजें",
+    "tryAgain": "पुनः प्रयास करें",
+    "packagedFoodFallback": "पैकेज्ड खाद्य",
+    "productFallbackName": "उत्पाद {{barcode}}",
+    "invalidBarcodeDetail": "“{{barcode}}” 8 से 14 अंकों का मान्य EAN/UPC खाद्य बारकोड नहीं है।",
+    "methodLink": "तरीका v{{version}} →",
+    "backToScanner": "स्कैनर पर वापस जाएं"
   },
   "sheet": {
     "ingredientPos": "सामग्री #{{rank}}",

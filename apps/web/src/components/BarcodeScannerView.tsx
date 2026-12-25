@@ -1,6 +1,7 @@
 import {
   Camera,
   CameraOff,
+  FileText,
   Flashlight,
   FlashlightOff,
   ImageUp,
@@ -9,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import {
   decodeBarcodeFromFile,
   startCameraScan,
@@ -240,27 +242,44 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
                   {t(`scanner.errors.${errorCode}.detail`)}
                 </p>
               </div>
-              {canRetryError && (
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {canRetryError && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCameraActive(true);
+                      setRetryToken((n) => n + 1);
+                    }}
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#38C793] px-4 text-xs font-semibold text-[#041B12] transition hover:bg-[#53D4A5] active:scale-[0.98]"
+                  >
+                    <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                    {t('common.retry')}
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => {
-                    setCameraActive(true);
-                    setRetryToken((n) => n + 1);
-                  }}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#38C793] px-5 text-sm font-semibold text-[#041B12] transition hover:bg-[#53D4A5] active:scale-[0.98]"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 text-xs font-semibold text-[#F2F4F3] transition hover:bg-white/16 active:scale-[0.98]"
                 >
-                  <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                  {t('common.retry')}
+                  <ImageUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t('scanner.uploadBarcode')}</span>
                 </button>
-              )}
+                <Link
+                  to="/scan-label"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 text-xs font-semibold text-[#F2F4F3] transition hover:bg-white/16 active:scale-[0.98]"
+                >
+                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t('scanner.labelPhotoCta')}</span>
+                </Link>
+              </div>
             </div>
           )}
         </div>
 
-        {/* Integrated quick-action dock */}
-        <div className="flex min-h-14 flex-nowrap items-center justify-between gap-2 overflow-x-auto border-t border-white/10 bg-[#0E1412] px-3 py-2 text-xs text-[#E4ECE8]">
+        {/* Integrated quick-action dock (fixed h-14 keeps CLS = 0 across camera states) */}
+        <div className="flex h-14 items-center justify-between gap-2 border-t border-white/10 bg-[#0E1412] px-3 text-xs text-[#E4ECE8]">
           <span
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap ${
               status === 'scanning'
                 ? 'border-[#38C793]/35 bg-[#38C793]/14 text-[#89E8C3]'
                 : 'border-white/10 bg-white/6 text-[#BAC6C0]'
@@ -274,8 +293,8 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
             />
             {status === 'scanning'
               ? engine === 'native'
-                ? 'Native Detector'
-                : 'ZXing Scanner'
+                ? 'Native'
+                : 'ZXing'
               : status === 'error'
                 ? 'Camera Off'
                 : status === 'starting'
@@ -289,14 +308,14 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
                 type="button"
                 onClick={() => void handleToggleTorch()}
                 aria-pressed={torchOn}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/8 px-3 font-medium text-[#F2F4F3] transition hover:bg-white/14 active:scale-[0.97]"
+                aria-label={torchOn ? 'Torch Off' : 'Torch'}
+                className="inline-flex h-9 items-center gap-1 rounded-full border border-white/10 bg-white/8 px-2.5 font-medium whitespace-nowrap text-[#F2F4F3] transition hover:bg-white/14 active:scale-[0.97]"
               >
                 {torchOn ? (
                   <FlashlightOff className="h-3.5 w-3.5 text-[#F4D284]" aria-hidden="true" />
                 ) : (
                   <Flashlight className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
-                <span>{torchOn ? 'Torch Off' : 'Torch'}</span>
               </button>
             )}
 
@@ -304,10 +323,10 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
               <button
                 type="button"
                 onClick={handleSwitchCamera}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/8 px-3 font-medium text-[#F2F4F3] transition hover:bg-white/14 active:scale-[0.97]"
+                aria-label="Switch camera"
+                className="inline-flex h-9 items-center gap-1 rounded-full border border-white/10 bg-white/8 px-2.5 font-medium whitespace-nowrap text-[#F2F4F3] transition hover:bg-white/14 active:scale-[0.97]"
               >
                 <SwitchCamera className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Switch</span>
               </button>
             )}
 
@@ -315,21 +334,34 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
               <button
                 type="button"
                 onClick={() => setCameraActive(false)}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/8 px-3 font-medium text-[#F2F4F3] transition hover:bg-white/14 active:scale-[0.97]"
+                aria-label="Pause camera"
+                className="inline-flex h-9 items-center gap-1 rounded-full border border-white/10 bg-white/8 px-2.5 font-medium whitespace-nowrap text-[#F2F4F3] transition hover:bg-white/14 active:scale-[0.97]"
               >
                 <CameraOff className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Pause</span>
               </button>
             )}
 
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[#38C793]/30 bg-[#38C793]/16 px-3.5 font-medium text-[#A9F0D4] transition hover:bg-[#38C793]/24 active:scale-[0.97]"
-            >
-              <ImageUp className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{t('scanner.uploadBarcode')}</span>
-            </button>
+            {status !== 'error' && (
+              <>
+                <Link
+                  to="/scan-label"
+                  className="inline-flex h-9 items-center gap-1 rounded-full border border-white/15 bg-white/8 px-2.5 text-[11px] font-medium whitespace-nowrap text-[#F2F4F3] transition hover:bg-white/14 active:scale-[0.97]"
+                >
+                  <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t('scanner.labelPhotoCta')}</span>
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  aria-label={t('scanner.uploadBarcode')}
+                  className="inline-flex h-9 items-center gap-1 rounded-full border border-[#38C793]/30 bg-[#38C793]/16 px-2.5 text-[11px] font-medium whitespace-nowrap text-[#A9F0D4] transition hover:bg-[#38C793]/24 active:scale-[0.97]"
+                >
+                  <ImageUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span className="hidden sm:inline">{t('scanner.uploadBarcode')}</span>
+                </button>
+              </>
+            )}
             <input
               ref={fileInputRef}
               type="file"
