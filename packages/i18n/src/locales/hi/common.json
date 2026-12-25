@@ -120,6 +120,9 @@
   },
   "product": {
     "compareButton": "तुलना",
+    "shareButton": "साझा करें",
+    "shareCardSaved": "परिणाम कार्ड डाउनलोड हुआ",
+    "shareCardShared": "परिणाम कार्ड साझा हुआ",
     "loadingAria": "उत्पाद पोषण रिपोर्ट लोड हो रही है",
     "invalidBarcodeTitle": "अमान्य बारकोड प्रारूप",
     "invalidBarcodeBody": "कृपया 8–14 अंकों का EAN/UPC बारकोड स्कैन या दर्ज करें।",

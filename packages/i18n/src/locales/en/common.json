@@ -120,6 +120,9 @@
   },
   "product": {
     "compareButton": "Compare",
+    "shareButton": "Share",
+    "shareCardSaved": "Verdict card downloaded",
+    "shareCardShared": "Verdict card shared",
     "loadingAria": "Loading product nutrition report",
     "invalidBarcodeTitle": "Invalid barcode format",
     "invalidBarcodeBody": "Please scan or enter an 8–14 digit EAN/UPC barcode.",

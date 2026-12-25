@@ -11,20 +11,17 @@ import {
   Flag,
   GitCompare,
   HeartPulse,
+  Share2,
   ShieldAlert,
   Sparkles,
   WifiOff,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import type { IngredientAnalysisResult, ParsedIngredient } from '@truelabel/ingredients';
 import type { AlternativesResponse } from '@truelabel/schemas';
-import {
-  IngredientDetailSheet,
-  type SelectedSheetItem,
-} from '../components/IngredientDetailSheet.js';
-import { ReportErrorModal } from '../components/ReportErrorModal.js';
+import type { SelectedSheetItem } from '../components/IngredientDetailSheet.js';
 import {
   DataQualityBadge,
   NutriGradeBadge,
@@ -43,6 +40,15 @@ import {
 import { fetchProductWithOfflineFallback, type ProductFetchOutcome } from '../lib/offline-cache.js';
 import { evaluatePersonalizedWarnings } from '../lib/personalization.js';
 import { countActiveProfileRules, loadUserProfile } from '../lib/profile-store.js';
+
+const IngredientDetailSheet = lazy(() =>
+  import('../components/IngredientDetailSheet.js').then((m) => ({
+    default: m.IngredientDetailSheet,
+  })),
+);
+const ReportErrorModal = lazy(() =>
+  import('../components/ReportErrorModal.js').then((m) => ({ default: m.ReportErrorModal })),
+);
 
 function IngredientChip({
   ingredient,
@@ -166,7 +172,24 @@ export function ProductPage() {
   const [showRawText, setShowRawText] = useState(false);
   const [showPassedClaims, setShowPassedClaims] = useState(false);
   const [nutritionBasis, setNutritionBasis] = useState<'per100' | 'perServing'>('per100');
+  const [shareNotice, setShareNotice] = useState<string | null>(null);
+  const [shareBusy, setShareBusy] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
+
+  const handleShareVerdict = async () => {
+    if (outcome?.status !== 'ok' || shareBusy) return;
+    setShareBusy(true);
+    try {
+      const { shareVerdictCard } = await import('../lib/share-card.js');
+      const mode = await shareVerdictCard(outcome.data);
+      setShareNotice(
+        mode === 'shared' ? t('product.shareCardShared') : t('product.shareCardSaved'),
+      );
+      window.setTimeout(() => setShareNotice(null), 2500);
+    } finally {
+      setShareBusy(false);
+    }
+  };
 
   const profile = useMemo(() => loadUserProfile(), []);
   const activeProfileRules = useMemo(() => countActiveProfileRules(profile), [profile]);
@@ -225,17 +248,40 @@ export function ProductPage() {
         </Link>
         <div className="flex items-center gap-2">
           {outcome?.status === 'ok' && (
-            <Link
-              to={`/compare?left=${encodeURIComponent(outcome.data.product.barcode)}`}
-              className="lc-btn-secondary inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium"
-            >
-              <GitCompare className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              {t('product.compareButton')}
-            </Link>
+            <>
+              <button
+                type="button"
+                disabled={shareBusy}
+                onClick={() => void handleShareVerdict()}
+                className="lc-btn-secondary inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium disabled:opacity-60"
+              >
+                <Share2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                {t('product.shareButton')}
+              </button>
+              <Link
+                to={`/compare?left=${encodeURIComponent(outcome.data.product.barcode)}`}
+                className="lc-btn-secondary inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium"
+              >
+                <GitCompare className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                {t('product.compareButton')}
+              </Link>
+            </>
           )}
-          <span className="lc-tabular font-mono text-[11px] text-ink-muted">{barcode}</span>
+          <span className="lc-tabular hidden font-mono text-[11px] text-ink-muted sm:inline">
+            {barcode}
+          </span>
         </div>
       </div>
+
+      {shareNotice && (
+        <p
+          role="status"
+          className="inline-flex items-center gap-1.5 rounded-full border border-good-line bg-good-bg px-3 py-1 text-xs font-semibold text-good-ink"
+        >
+          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+          {shareNotice}
+        </p>
+      )}
 
       {!outcome && (
         <div
@@ -814,12 +860,20 @@ export function ProductPage() {
             </p>
           </footer>
 
-          <IngredientDetailSheet item={selectedItem} onClose={() => setSelectedItem(null)} />
-          <ReportErrorModal
-            barcode={outcome.data.product.barcode}
-            open={reportOpen}
-            onClose={() => setReportOpen(false)}
-          />
+          {selectedItem && (
+            <Suspense fallback={null}>
+              <IngredientDetailSheet item={selectedItem} onClose={() => setSelectedItem(null)} />
+            </Suspense>
+          )}
+          {reportOpen && (
+            <Suspense fallback={null}>
+              <ReportErrorModal
+                barcode={outcome.data.product.barcode}
+                open={reportOpen}
+                onClose={() => setReportOpen(false)}
+              />
+            </Suspense>
+          )}
         </>
       )}
     </div>

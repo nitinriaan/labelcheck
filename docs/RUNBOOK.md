@@ -49,6 +49,13 @@ pnpm --filter @truelabel/api seed
   - `OpenFoodFactsClient` includes a sliding-window limiter (`60 req/min` default). Check `OFF_USER_AGENT` is valid; cached `public.products` rows bypass OFF lookups.
 - **Privacy / Account Deletion Escalation:**
   - Users delete their own account via Profile -> **Delete account & data** (`DELETE /api/v1/account`). If manual verification is needed, confirm zero rows remain in `auth.users`, `public.profiles`, and `public.scan_history` for that UUID.
+- **Custom SMTP for Magic Link Emails (P2 #12):**
+  - Supabase's built-in email sender has tight hourly rate limits and lower deliverability. Configure a free-tier SMTP provider (Resend or Brevo) in **Supabase → Project Settings → Authentication → SMTP Settings**:
+    - Resend: Host `smtp.resend.com`, Port `465`, Username `resend`, Password `<your-resend-api-key>`, Sender email on your verified domain.
+    - Brevo: Host `smtp-relay.brevo.com`, Port `587`, Username `<your-brevo-login>`, Password `<your-smtp-key>`.
+  - Add `https://<your-domain>/profile` under **Authentication → URL Configuration → Redirect URLs**.
+- **Data Correction Webhook Alerts (P2 #13):**
+  - Set `REPORT_WEBHOOK_URL` in Vercel (Discord, Slack, or generic JSON endpoint) to receive instant non-blocking alerts whenever a shopper submits `POST /api/v1/report`.
 
 ## 5. Pre-Deploy Verification Gate
 

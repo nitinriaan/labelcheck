@@ -38,6 +38,8 @@ export interface ApiDependencies {
   authVerifier?: AuthVerifier | null;
   allowedOrigins?: string[];
   rateLimiter?: RateLimiter;
+  reportWebhookUrl?: string;
+  fetchImpl?: typeof fetch;
 }
 
 const MAX_OCR_IMAGE_BYTES = 4 * 1024 * 1024; // 4 MB limit
@@ -663,6 +665,33 @@ export function createApiHandler(deps: ApiDependencies): (request: Request) => P
         }
 
         const created = await deps.repository.createCorrection(parsed.data);
+
+        const webhookUrl = (deps.reportWebhookUrl ?? process.env.REPORT_WEBHOOK_URL ?? '').trim();
+        if (webhookUrl && /^https?:\/\//i.test(webhookUrl)) {
+          const webhookFetch = deps.fetchImpl ?? globalThis.fetch.bind(globalThis);
+          const summaryText = `LabelCheck correction #${created.id} for barcode ${created.barcode} (${parsed.data.field}): ${parsed.data.suggestedValue.slice(0, 200)}`;
+          try {
+            await webhookFetch(webhookUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                text: summaryText,
+                content: summaryText,
+                report: {
+                  id: created.id,
+                  barcode: created.barcode,
+                  field: parsed.data.field,
+                  suggestedValue: parsed.data.suggestedValue,
+                  note: parsed.data.note ?? null,
+                  createdAt: created.createdAt,
+                },
+              }),
+            });
+          } catch {
+            // Non-blocking best-effort notification; stored report still succeeds.
+          }
+        }
+
         return jsonResponse(created, 201);
       }
 

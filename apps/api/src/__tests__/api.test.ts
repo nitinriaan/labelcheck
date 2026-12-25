@@ -332,6 +332,39 @@ describe('Phase 4 API integration tests (mocked Open Food Facts)', () => {
     expect(repo.getCorrections()).toHaveLength(1);
   });
 
+  it('POST /api/v1/report posts non-blocking webhook alert when REPORT_WEBHOOK_URL is configured', async () => {
+    const repo = new InMemoryDataRepository();
+    const webhookCalls: Array<{ url: string; body: string }> = [];
+    const app = createApiHandler({
+      repository: repo,
+      reportWebhookUrl: 'https://hooks.example.test/labelcheck',
+      fetchImpl: createMockOffFetch(async (url, init) => {
+        webhookCalls.push({ url, body: String(init?.body ?? '') });
+        return new Response('ok', { status: 200 });
+      }),
+      offClient: new OpenFoodFactsClient({
+        fetchImpl: createMockOffFetch(async () => new Response('', { status: 404 })),
+      }),
+    });
+
+    const res = await app(
+      new Request('https://truelabel.test/api/v1/report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          barcode: '8901058851755',
+          field: 'nutrition_per_100g',
+          suggestedValue: 'Sugars: 25g',
+        }),
+      }),
+    );
+
+    expect(res.status).toBe(201);
+    expect(webhookCalls).toHaveLength(1);
+    expect(webhookCalls[0]?.url).toBe('https://hooks.example.test/labelcheck');
+    expect(webhookCalls[0]?.body).toContain('8901058851755');
+  });
+
   it('constructs Supabase server clients cleanly when global WebSocket is absent (Node 20/21)', () => {
     const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'WebSocket');
     try {
