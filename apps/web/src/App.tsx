@@ -1,21 +1,8 @@
-import {
-  Calculator,
-  GitCompare,
-  HeartPulse,
-  History,
-  Info,
-  Languages,
-  Moon,
-  ScanBarcode,
-  Sun,
-  WifiOff,
-} from 'lucide-react';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { GitCompare, HeartPulse, History, ScanBarcode, Settings } from 'lucide-react';
+import { lazy, Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
-import { LOCALE_METADATA, SUPPORTED_LOCALES, type SupportedLocale } from '@truelabel/i18n/lite';
-import { changeAppLocale } from './lib/i18n.js';
-import { getInitialTheme, saveTheme, type ThemeMode } from './lib/theme.js';
+import { subscribeToSystemTheme } from './lib/theme.js';
 import { ScanPage } from './pages/ScanPage.js';
 
 const ProductPage = lazy(() =>
@@ -29,6 +16,9 @@ const HistoryPage = lazy(() =>
 );
 const ProfilePage = lazy(() =>
   import('./pages/ProfilePage.js').then((m) => ({ default: m.ProfilePage })),
+);
+const SettingsPage = lazy(() =>
+  import('./pages/SettingsPage.js').then((m) => ({ default: m.SettingsPage })),
 );
 const HowWeScorePage = lazy(() =>
   import('./pages/HowWeScorePage.js').then((m) => ({ default: m.HowWeScorePage })),
@@ -53,30 +43,13 @@ function PageFallback() {
 }
 
 export function App() {
-  const { t, i18n } = useTranslation();
-  const [isOnline, setIsOnline] = useState(() =>
-    typeof navigator !== 'undefined' ? navigator.onLine : true,
-  );
-  const [theme, setTheme] = useState<ThemeMode>(() => getInitialTheme());
-
-  const currentLocale: SupportedLocale = i18n.language.startsWith('hi') ? 'hi' : 'en';
+  const { t } = useTranslation();
 
   useEffect(() => {
-    const onOnline = () => setIsOnline(true);
-    const onOffline = () => setIsOnline(false);
-    window.addEventListener('online', onOnline);
-    window.addEventListener('offline', onOffline);
-    return () => {
-      window.removeEventListener('online', onOnline);
-      window.removeEventListener('offline', onOffline);
-    };
+    return subscribeToSystemTheme(() => {
+      // Theme DOM attributes are already updated by subscribeToSystemTheme.
+    });
   }, []);
-
-  const toggleTheme = () => {
-    const next: ThemeMode = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    saveTheme(next);
-  };
 
   return (
     <BrowserRouter>
@@ -95,92 +68,20 @@ export function App() {
               </span>
             </NavLink>
 
-            <div className="flex shrink-0 items-center gap-1.5">
-              {!isOnline && (
-                <span
-                  role="status"
-                  className="inline-flex items-center gap-1 rounded-full border border-warn-line bg-warn-bg px-2.5 py-1 text-[11px] font-semibold text-warn-ink"
-                >
-                  <WifiOff className="h-3 w-3" aria-hidden="true" />
-                  {t('common.offlineBanner')}
-                </span>
-              )}
-
-              <div
-                role="group"
-                aria-label={t('common.languageLabel')}
-                className="inline-flex items-center rounded-full border border-line bg-surface-subtle p-0.5"
-              >
-                <Languages
-                  className="ml-1.5 mr-0.5 hidden h-3.5 w-3.5 text-ink-muted sm:block"
-                  aria-hidden="true"
-                />
-                {SUPPORTED_LOCALES.map((loc) => {
-                  const active = currentLocale === loc;
-                  const meta = LOCALE_METADATA[loc];
-                  return (
-                    <button
-                      key={loc}
-                      type="button"
-                      aria-label={meta.label}
-                      aria-pressed={active}
-                      onClick={() => void changeAppLocale(loc)}
-                      className={`min-h-8 rounded-full px-2.5 text-[11px] font-semibold transition ${
-                        active
-                          ? 'bg-surface text-ink shadow-[0_1px_2px_rgba(14,21,18,0.08)]'
-                          : 'text-ink-muted hover:text-ink'
-                      }`}
-                    >
-                      {meta.nativeLabel}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface-subtle text-ink-secondary transition hover:bg-surface-hover hover:text-ink active:scale-95"
-              >
-                {theme === 'dark' ? (
-                  <Sun className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Moon className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
-
-              <NavLink
-                to="/how-we-score"
-                aria-label={t('howWeScore.title')}
-                className={({ isActive }) =>
-                  `hidden h-9 items-center gap-1 rounded-full px-2.5 text-xs font-medium transition sm:inline-flex ${
-                    isActive
-                      ? 'bg-accent-soft text-accent-soft-ink'
-                      : 'text-ink-secondary hover:bg-surface-subtle hover:text-ink'
-                  }`
-                }
-              >
-                <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{t('nav.method')}</span>
-              </NavLink>
-
-              <NavLink
-                to="/about"
-                aria-label={t('about.title')}
-                className={({ isActive }) =>
-                  `inline-flex h-9 w-9 items-center justify-center rounded-full text-xs font-medium transition sm:w-auto sm:gap-1 sm:px-2.5 ${
-                    isActive
-                      ? 'bg-accent-soft text-accent-soft-ink'
-                      : 'text-ink-secondary hover:bg-surface-subtle hover:text-ink'
-                  }`
-                }
-              >
-                <Info className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">{t('nav.sources')}</span>
-              </NavLink>
-            </div>
+            <NavLink
+              to="/settings"
+              aria-label={t('settings.title')}
+              title={t('settings.title')}
+              className={({ isActive }) =>
+                `inline-flex h-10 w-10 items-center justify-center rounded-full border transition active:scale-95 ${
+                  isActive
+                    ? 'border-accent-line bg-accent-soft text-accent-soft-ink'
+                    : 'border-line bg-surface-subtle text-ink-secondary hover:bg-surface-hover hover:text-ink'
+                }`
+              }
+            >
+              <Settings className="h-[18px] w-[18px]" aria-hidden="true" />
+            </NavLink>
           </div>
         </header>
 
@@ -193,6 +94,7 @@ export function App() {
               <Route path="/compare" element={<ComparePage />} />
               <Route path="/history" element={<HistoryPage />} />
               <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/settings" element={<SettingsPage />} />
               <Route path="/how-we-score" element={<HowWeScorePage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/legal" element={<LegalPage />} />

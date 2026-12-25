@@ -288,9 +288,12 @@ test.describe('Phase 5 PWA & barcode scanner E2E', () => {
     await page.setViewportSize({ width: 375, height: 844 });
     await page.goto('/');
 
-    // Switch header language toggle from EN -> Hindi (हिं)
+    // Open Settings and switch language from EN -> Hindi (हिं)
+    await page.getByRole('link', { name: 'Settings' }).click();
+    await page.waitForURL('**/settings');
     await page.getByRole('button', { name: 'Hindi' }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
+    await page.goto('/');
     await expect(page.getByRole('heading', { name: /फ़ूड पैक स्कैन करें/i })).toBeVisible();
 
     // Check 375px mobile layout has no horizontal overflow on home

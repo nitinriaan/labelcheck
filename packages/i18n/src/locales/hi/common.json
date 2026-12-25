@@ -400,5 +400,36 @@
     "odblBody": "बारकोड डेटा Open Database License (ODbL) के तहत Open Food Facts से लिया जाता है, जिसका विवरण DATA_SOURCES.md में उपलब्ध है।",
     "disclaimerHeading": "महत्वपूर्ण चिकित्सीय और एलर्जी अस्वीकरण",
     "disclaimerBody": "LabelCheck केवल सूचना और जागरूकता के लिए है। यह किसी रोग का निदान, उपचार या रोकथाम नहीं करता। खाने से पहले हमेशा पैकेट पर लिखी सामग्री और एलर्जी चेतावनी अवश्य जांचें।"
+  },
+  "settings": {
+    "title": "सेटिंग्स",
+    "subtitle": "थीम, भाषा, ऑफ़लाइन कैश और पारदर्शिता विवरण।",
+    "appearanceHeading": "थीम और रूप",
+    "appearanceHint": "‘सिस्टम’ चुनने पर यह आपके डिवाइस की थीम अपनाता है।",
+    "theme": {
+      "system": "सिस्टम",
+      "light": "लाइट",
+      "dark": "डार्क"
+    },
+    "languageHeading": "भाषा",
+    "languageHint": "मेनू, व्याख्या और सामग्री विवरण सभी पर लागू।",
+    "offlineHeading": "ऑफ़लाइन और ऐप",
+    "offlineStatusOffline": "अभी ऑफ़लाइन हैं — सहेजे गए उत्पाद उपलब्ध हैं।",
+    "cachedProductsTitle": "सहेजे गए उत्पाद",
+    "cachedProductsCount": "इस डिवाइस पर {{count}} उत्पाद सहेजे गए हैं",
+    "clearCacheButton": "कैश साफ़ करें",
+    "cacheCleared": "ऑफ़लाइन उत्पाद कैश साफ़ कर दिया गया।",
+    "installTitle": "LabelCheck इंस्टॉल करें",
+    "installBody": "तेज़ कैमरा स्कैन और ऑफ़लाइन उपयोग के लिए होम स्क्रीन पर जोड़ें।",
+    "installButton": "ऐप इंस्टॉल करें",
+    "installIosHint": "iPhone/iPad Safari में Share पर टैप करें और “Add to Home Screen” चुनें।",
+    "privacyLinksHeading": "खाता और कानूनी विवरण",
+    "profileRowTitle": "स्वास्थ्य प्रोफ़ाइल और खाता",
+    "profileRowDesc": "साइन-इन, स्वास्थ्य स्थितियां, एलर्जी, डेटा डाउनलोड व विलोपन",
+    "howWeScoreRowDesc": "निश्चित न्यूट्री-स्कोर, हेल्थ स्टार और ट्रैफ़िक-लाइट नियम",
+    "sourcesRowDesc": "नियामक स्रोत, FSSAI/ICMR-NIN और ODbL श्रेय",
+    "legalRowDesc": "गोपनीयता नीति, शर्तें और विवाद नीति",
+    "versionLabel": "ऐप संस्करण",
+    "methodLabel": "स्कोरिंग पद्धति"
   }
 }

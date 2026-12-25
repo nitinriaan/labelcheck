@@ -400,5 +400,36 @@
     "odblBody": "Catalog barcode metadata falls back to Open Food Facts under the Open Database License (ODbL). Any derived shared database adaptations remain documented in DATA_SOURCES.md.",
     "disclaimerHeading": "Important Medical & Allergy Disclaimer",
     "disclaimerBody": "LabelCheck is strictly informational and educational. It does not diagnose, treat, cure, or prevent any disease. Always verify ingredients and allergen warnings on the physical product wrapper before consuming."
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Appearance, language, offline storage, and transparency links.",
+    "appearanceHeading": "Appearance",
+    "appearanceHint": "Follows your device theme when set to System.",
+    "theme": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "languageHeading": "Language",
+    "languageHint": "Applies to labels, explanations, and ingredient sheets.",
+    "offlineHeading": "Offline & app",
+    "offlineStatusOffline": "Currently offline — cached products remain available.",
+    "cachedProductsTitle": "Cached products",
+    "cachedProductsCount": "{{count}} product(s) saved on this device",
+    "clearCacheButton": "Clear cache",
+    "cacheCleared": "Offline product cache cleared.",
+    "installTitle": "Install LabelCheck",
+    "installBody": "Add to your home screen for fast camera access and offline scans.",
+    "installButton": "Install app",
+    "installIosHint": "On iPhone/iPad Safari, tap Share then “Add to Home Screen”.",
+    "privacyLinksHeading": "Account & legal",
+    "profileRowTitle": "Health profile & account",
+    "profileRowDesc": "Sign-in, health conditions, allergies, export & delete data",
+    "howWeScoreRowDesc": "Deterministic Nutri-Score, Health Stars & traffic-light rules",
+    "sourcesRowDesc": "Regulatory references, FSSAI/ICMR-NIN & ODbL attribution",
+    "legalRowDesc": "Plain-language privacy policy, terms & dispute policy",
+    "versionLabel": "App version",
+    "methodLabel": "Scoring method"
   }
 }
